@@ -1,9 +1,9 @@
 import { ArrowsLeftRightIcon, CookingPotIcon } from '@phosphor-icons/react'
 import type { ReactElement } from 'react'
-import { useLoaderData, useSearchParams } from 'react-router-dom'
-import type { fetchDishes } from '@/api/dish.api'
+import { generatePath, useLoaderData, useSearchParams } from 'react-router-dom'
 import { Page } from '@/components/layout/Page'
 import { IngredientShortcut } from '@/components/meal/IngredientShortcut'
+import { MealCard } from '@/components/meal/MealCard'
 import { MealList } from '@/components/meal/MealList'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -12,30 +12,36 @@ import { Section } from '@/components/ui/Section'
 import { ICON_SIZES } from '@/config/icon-sizes'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
-import { useToday } from '@/hooks/useToday'
+import { useReloadOnNewDay } from '@/hooks/useReloadOnNewDay'
+import { arrangeTodayMeals } from '@/lib/arrange-today-meals'
 import { formatLongDate } from '@/lib/format-date'
-import { suggestMeals } from '@/lib/suggest-meals'
+import { parseIsoDate } from '@/lib/iso-date'
+import type { loadToday } from '@/loaders/today.loader'
 
-const TOP_MEAL_COUNT = 3
 const SHUFFLE_PARAM = 'shuffle'
 
 export function TodayPage(): ReactElement {
-  const today = useToday()
-  const dishes = useLoaderData<typeof fetchDishes>()
+  const { date, dishes, plannedDishIds } = useLoaderData<typeof loadToday>()
   const [searchParams, setSearchParams] = useSearchParams()
+  useReloadOnNewDay(date)
 
   const shuffleCount = Number(searchParams.get(SHUFFLE_PARAM)) || 0
-  const meals = suggestMeals(dishes, `${today.toDateString()}:${shuffleCount}`)
-  const topMeals = meals.slice(0, TOP_MEAL_COUNT)
-  const moreMeals = meals.slice(TOP_MEAL_COUNT)
+  const { plannedDishes, topMeals, moreMeals } = arrangeTodayMeals(
+    dishes,
+    plannedDishIds,
+    `${date}:${shuffleCount}`,
+  )
+  const hasPlannedMeal = plannedDishes.length > 0
+  const hasSuggestions = topMeals.length + moreMeals.length > 0
+  const longDate = formatLongDate(parseIsoDate(date))
 
   function shuffleMeals(): void {
     setSearchParams({ [SHUFFLE_PARAM]: String(shuffleCount + 1) }, { replace: true })
   }
 
-  if (meals.length === 0) {
+  if (!hasPlannedMeal && !hasSuggestions) {
     return (
-      <Page title={PAGE_TITLES.today} eyebrow={formatLongDate(today)}>
+      <Page title={PAGE_TITLES.today} eyebrow={longDate}>
         <EmptyState
           icon={CookingPotIcon}
           title="Chưa có bữa nào để gợi ý"
@@ -46,7 +52,7 @@ export function TodayPage(): ReactElement {
     )
   }
 
-  const shuffleButton = (
+  const shuffleButton = hasSuggestions && (
     <GlassButton onClick={shuffleMeals}>
       Gợi ý khác
       <ArrowsLeftRightIcon aria-hidden size={ICON_SIZES.small} />
@@ -54,12 +60,21 @@ export function TodayPage(): ReactElement {
   )
 
   return (
-    <Page title={PAGE_TITLES.today} eyebrow={formatLongDate(today)} action={shuffleButton}>
+    <Page title={PAGE_TITLES.today} eyebrow={longDate} action={shuffleButton}>
+      {hasPlannedMeal && (
+        <div className="mb-5">
+          <Section title="Bữa đã lên lịch">
+            <MealCard dishes={plannedDishes} to={generatePath(ROUTE_PATHS.plannedMeal, { date })} />
+          </Section>
+        </div>
+      )}
       <div key={shuffleCount} className="flex flex-col gap-3 motion-safe:animate-fade-in">
-        <section>
-          <h2 className="sr-only">Gợi ý hôm nay</h2>
-          <MealList meals={topMeals} />
-        </section>
+        {topMeals.length > 0 && (
+          <section>
+            <h2 className="sr-only">Gợi ý hôm nay</h2>
+            <MealList meals={topMeals} />
+          </section>
+        )}
         {moreMeals.length > 0 && (
           <Section title="Thêm gợi ý cho bạn">
             <MealList meals={moreMeals} />

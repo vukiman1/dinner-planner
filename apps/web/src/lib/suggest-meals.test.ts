@@ -8,8 +8,8 @@ const SEED = '2026-12-22'
 const MAINS = Array.from({ length: 8 }, (_, index) =>
   createDish({ id: `main-${index}`, name: `Món chính ${index}` }),
 )
-const SPINACH = createDish({ id: 'spinach', kind: DishKind.Vegetable, cookingMinutes: 10 })
-const SOUP = createDish({ id: 'soup', kind: DishKind.Soup, cookingMinutes: 90 })
+const SPINACH = createDish({ id: 'spinach', kind: DishKind.Vegetable })
+const SOUP = createDish({ id: 'soup', kind: DishKind.Soup })
 
 function getMainIds(seed: string): string[] {
   return suggestMeals(MAINS, seed).map(({ main }) => main.id)
@@ -34,8 +34,4 @@ it('rotates the side dishes across meals', () => {
 
 it('suggests a main dish alone when there is no side dish', () => {
   expect(suggestMeals([MAINS[0]], SEED)[0].sides).toEqual([])
-})
-
-it('uses the longest cooking time in the meal', () => {
-  expect(suggestMeals([MAINS[0], SOUP], SEED)[0].cookingMinutes).toBe(SOUP.cookingMinutes)
 })

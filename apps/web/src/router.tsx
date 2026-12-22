@@ -7,6 +7,7 @@ import { loadDish } from '@/loaders/dish.loader'
 import { loadDishesForMeal } from '@/loaders/meal.loader'
 import { loadPlannedMeal } from '@/loaders/planned-meal.loader'
 import { shouldRevalidateDishes } from '@/loaders/should-revalidate-dishes'
+import { loadToday } from '@/loaders/today.loader'
 import { loadWeek } from '@/loaders/week.loader'
 import { DishPage } from '@/pages/DishPage'
 import { ErrorPage } from '@/pages/ErrorPage'
@@ -27,7 +28,7 @@ export const router = createBrowserRouter([
       {
         path: ROUTE_PATHS.today,
         element: <TodayPage />,
-        loader: fetchDishes,
+        loader: loadToday,
         shouldRevalidate: shouldRevalidateDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
