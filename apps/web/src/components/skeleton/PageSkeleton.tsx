@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import type { ReactElement } from 'react'
 import { matchPath } from 'react-router-dom'
 import { DishSkeleton } from '@/components/skeleton/DishSkeleton'
+import { IngredientsSkeleton } from '@/components/skeleton/IngredientsSkeleton'
 import { LibrarySkeleton } from '@/components/skeleton/LibrarySkeleton'
 import { MealSkeleton } from '@/components/skeleton/MealSkeleton'
 import { NewDishSkeleton } from '@/components/skeleton/NewDishSkeleton'
@@ -30,6 +31,7 @@ export function PageSkeleton({ pathname }: PageSkeletonProps): ReactElement {
 function renderSkeleton(pathname: string): ReactElement | null {
   if (matchPath(ROUTE_PATHS.today, pathname)) return <TodaySkeleton />
   if (matchPath(ROUTE_PATHS.meal, pathname)) return <MealSkeleton />
+  if (matchPath(ROUTE_PATHS.ingredients, pathname)) return <IngredientsSkeleton />
   if (matchPath(ROUTE_PATHS.library, pathname)) return <LibrarySkeleton />
   if (matchPath(ROUTE_PATHS.newDish, pathname)) return <NewDishSkeleton />
   if (matchPath(ROUTE_PATHS.dish, pathname)) return <DishSkeleton />

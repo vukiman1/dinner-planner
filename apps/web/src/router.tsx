@@ -37,7 +37,14 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
       },
-      { path: ROUTE_PATHS.ingredients, element: <IngredientsPage /> },
+      {
+        path: ROUTE_PATHS.ingredients,
+        element: <IngredientsPage />,
+        loader: fetchDishes,
+        shouldRevalidate: shouldRevalidateDishes,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
+      },
       { path: ROUTE_PATHS.week, element: <WeekPage /> },
       {
         path: ROUTE_PATHS.library,

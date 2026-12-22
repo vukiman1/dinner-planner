@@ -1,4 +1,5 @@
 import type { DishIngredient } from '@dinner-planner/shared/dish'
+import { normalizeIngredientName } from '@/lib/normalize-ingredient-name'
 
 export function mergeIngredients(ingredients: readonly DishIngredient[]): DishIngredient[] {
   const mergedIngredients = new Map<string, DishIngredient>()
@@ -12,7 +13,7 @@ export function mergeIngredients(ingredients: readonly DishIngredient[]): DishIn
 }
 
 function getMergeKey({ name, quantity, unit }: DishIngredient): string {
-  return JSON.stringify([name.toLocaleLowerCase('vi'), unit, quantity === null])
+  return JSON.stringify([normalizeIngredientName(name), unit, quantity === null])
 }
 
 function addQuantity(existing: DishIngredient, added: DishIngredient): DishIngredient {
