@@ -1,19 +1,49 @@
 import type { Dish } from '@dinner-planner/shared/dish'
 import { CookingPotIcon } from '@phosphor-icons/react'
+import clsx from 'clsx'
+import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { ICON_SIZES } from '@/config/icon-sizes'
+
+enum PhotoStatus {
+  Loading = 'loading',
+  Loaded = 'loaded',
+  Failed = 'failed',
+}
 
 interface DishPhotoProps {
   readonly dish: Dish
 }
 
 export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
-  if (!dish.photoUrl) {
+  const [status, setStatus] = useState(PhotoStatus.Loading)
+  const isLoading = status === PhotoStatus.Loading
+
+  function showCachedPhoto(image: HTMLImageElement | null): void {
+    if (image?.complete && image.naturalWidth > 0) setStatus(PhotoStatus.Loaded)
+  }
+
+  if (!dish.photoUrl || status === PhotoStatus.Failed) {
     return (
       <div className="flex size-full items-center justify-center bg-brand-soft text-brand">
         <CookingPotIcon aria-hidden size={ICON_SIZES.large} />
       </div>
     )
   }
-  return <img src={dish.photoUrl} alt={dish.name} className="size-full object-cover" />
+
+  return (
+    <div className={clsx('size-full', isLoading && 'bg-ink/8 motion-safe:animate-pulse')}>
+      <img
+        ref={showCachedPhoto}
+        src={dish.photoUrl}
+        alt={dish.name}
+        onLoad={() => setStatus(PhotoStatus.Loaded)}
+        onError={() => setStatus(PhotoStatus.Failed)}
+        className={clsx(
+          'size-full object-cover transition-opacity duration-300 motion-reduce:transition-none',
+          isLoading && 'opacity-0',
+        )}
+      />
+    </div>
+  )
 }

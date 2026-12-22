@@ -9,6 +9,7 @@ import { Page } from '@/components/layout/Page'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ICON_SIZES } from '@/config/icon-sizes'
+import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { EMPTY_DISH_FILTER, filterDishes } from '@/lib/filter-dishes'
 import type { DishFilter } from '@/lib/filter-dishes'
@@ -27,7 +28,7 @@ export function LibraryPage(): ReactElement {
 
   if (dishes.length === 0) {
     return (
-      <Page title="Thư viện món">
+      <Page title={PAGE_TITLES.library}>
         <EmptyState
           icon={BookOpenIcon}
           title="Chưa có món nào"
@@ -39,7 +40,7 @@ export function LibraryPage(): ReactElement {
   }
 
   return (
-    <Page title="Thư viện món" action={addDishLink}>
+    <Page title={PAGE_TITLES.library} action={addDishLink}>
       <DishFilterBar filter={filter} onChange={setFilter} />
       {matchingDishes.length === 0 ? (
         <EmptyState

@@ -4,6 +4,7 @@ import { DishRow } from '@/components/dish/DishRow'
 import { IngredientList } from '@/components/dish/IngredientList'
 import { Page } from '@/components/layout/Page'
 import { Section } from '@/components/ui/Section'
+import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { useToday } from '@/hooks/useToday'
 import { formatLongDate } from '@/lib/format-date'
@@ -21,7 +22,7 @@ export function MealPage(): ReactElement {
   const eyebrow = calories === null ? date : `${date} · ~${calories} kcal`
 
   return (
-    <Page title="Bữa tối của bạn" eyebrow={eyebrow} backFallbackPath={ROUTE_PATHS.today}>
+    <Page title={PAGE_TITLES.meal} eyebrow={eyebrow} backFallbackPath={ROUTE_PATHS.today}>
       <div className="flex flex-col gap-3">
         <ul className="flex flex-col gap-3">
           {dishes.map((dish) => (

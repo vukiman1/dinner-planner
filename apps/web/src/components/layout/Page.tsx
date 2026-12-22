@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { BackButton } from '@/components/layout/BackButton'
 
 interface PageProps {
-  readonly title: string
+  readonly title: ReactNode
   readonly eyebrow?: string
   readonly action?: ReactNode
   readonly backFallbackPath?: string

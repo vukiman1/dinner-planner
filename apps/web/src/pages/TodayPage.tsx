@@ -9,12 +9,12 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Section } from '@/components/ui/Section'
 import { ICON_SIZES } from '@/config/icon-sizes'
+import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { useToday } from '@/hooks/useToday'
 import { formatLongDate } from '@/lib/format-date'
 import { suggestMeals } from '@/lib/suggest-meals'
 
-const TITLE = 'Tối nay nấu gì?'
 const TOP_MEAL_COUNT = 3
 const SHUFFLE_PARAM = 'shuffle'
 
@@ -34,7 +34,7 @@ export function TodayPage(): ReactElement {
 
   if (meals.length === 0) {
     return (
-      <Page title={TITLE} eyebrow={formatLongDate(today)}>
+      <Page title={PAGE_TITLES.today} eyebrow={formatLongDate(today)}>
         <EmptyState
           icon={CookingPotIcon}
           title="Chưa có bữa nào để gợi ý"
@@ -57,7 +57,7 @@ export function TodayPage(): ReactElement {
   )
 
   return (
-    <Page title={TITLE} eyebrow={formatLongDate(today)} action={shuffleButton}>
+    <Page title={PAGE_TITLES.today} eyebrow={formatLongDate(today)} action={shuffleButton}>
       <div key={shuffleCount} className="flex flex-col gap-3 motion-safe:animate-fade-in">
         <section>
           <h2 className="sr-only">Gợi ý hôm nay</h2>

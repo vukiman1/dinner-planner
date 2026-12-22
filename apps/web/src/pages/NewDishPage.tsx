@@ -6,6 +6,7 @@ import { createDish } from '@/api/dish.api'
 import type { fetchDishes } from '@/api/dish.api'
 import { DishForm } from '@/components/dish-form/DishForm'
 import { Page } from '@/components/layout/Page'
+import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
 
 export function NewDishPage(): ReactElement {
@@ -28,7 +29,7 @@ export function NewDishPage(): ReactElement {
   }
 
   return (
-    <Page title="Thêm món" backFallbackPath={ROUTE_PATHS.library}>
+    <Page title={PAGE_TITLES.newDish} backFallbackPath={ROUTE_PATHS.library}>
       <DishForm suggestedIngredientNames={[...ingredientNames]} onSubmit={saveDish} />
     </Page>
   )

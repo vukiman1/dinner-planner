@@ -1,6 +1,6 @@
 import { CaretLeftIcon } from '@phosphor-icons/react'
 import type { ReactElement } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useNavigation } from 'react-router-dom'
 import { ICON_SIZES } from '@/config/icon-sizes'
 
 const INITIAL_LOCATION_KEY = 'default'
@@ -12,8 +12,13 @@ interface BackButtonProps {
 export function BackButton({ fallbackPath }: BackButtonProps): ReactElement {
   const navigate = useNavigate()
   const location = useLocation()
+  const isNextPageLoading = useNavigation().state !== 'idle'
 
   function goBack(): void {
+    if (isNextPageLoading) {
+      void navigate(location, { replace: true })
+      return
+    }
     if (location.key === INITIAL_LOCATION_KEY) {
       void navigate(fallbackPath, { replace: true })
       return

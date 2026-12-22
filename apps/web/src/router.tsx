@@ -1,8 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { fetchDishes } from '@/api/dish.api'
-import { LoadingScreen } from '@/components/layout/LoadingScreen'
 import { RootLayout } from '@/components/layout/RootLayout'
-import { TabLayout } from '@/components/layout/TabLayout'
+import { InitialPageSkeleton } from '@/components/skeleton/InitialPageSkeleton'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { loadDish } from '@/loaders/dish.loader'
 import { loadMealDishes } from '@/loaders/meal.loader'
@@ -20,44 +19,45 @@ export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     errorElement: <ErrorPage />,
-    hydrateFallbackElement: <LoadingScreen />,
     children: [
       {
-        element: <TabLayout />,
-        children: [
-          {
-            path: ROUTE_PATHS.today,
-            element: <TodayPage />,
-            loader: fetchDishes,
-            errorElement: <ErrorPage />,
-          },
-          {
-            path: ROUTE_PATHS.meal,
-            element: <MealPage />,
-            loader: loadMealDishes,
-            errorElement: <ErrorPage />,
-          },
-          { path: ROUTE_PATHS.ingredients, element: <IngredientsPage /> },
-          { path: ROUTE_PATHS.week, element: <WeekPage /> },
-          {
-            path: ROUTE_PATHS.library,
-            element: <LibraryPage />,
-            loader: fetchDishes,
-            errorElement: <ErrorPage />,
-          },
-        ],
+        path: ROUTE_PATHS.today,
+        element: <TodayPage />,
+        loader: fetchDishes,
+        shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+          currentUrl.search === nextUrl.search && defaultShouldRevalidate,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
+      },
+      {
+        path: ROUTE_PATHS.meal,
+        element: <MealPage />,
+        loader: loadMealDishes,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
+      },
+      { path: ROUTE_PATHS.ingredients, element: <IngredientsPage /> },
+      { path: ROUTE_PATHS.week, element: <WeekPage /> },
+      {
+        path: ROUTE_PATHS.library,
+        element: <LibraryPage />,
+        loader: fetchDishes,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
       },
       {
         path: ROUTE_PATHS.newDish,
         element: <NewDishPage />,
         loader: fetchDishes,
         errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
       },
       {
         path: ROUTE_PATHS.dish,
         element: <DishPage />,
         loader: loadDish,
         errorElement: <ErrorPage />,
+        hydrateFallbackElement: <InitialPageSkeleton />,
       },
       { path: '*', element: <NotFoundPage /> },
     ],

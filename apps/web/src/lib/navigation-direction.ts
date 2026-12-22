@@ -30,3 +30,16 @@ export function getNavigationDirection(
   const isMovingBack = depthChange < 0 || (depthChange === 0 && tabChange < 0)
   return isMovingBack ? NavigationDirection.Back : NavigationDirection.Forward
 }
+
+export interface DisplayedPage {
+  readonly pathname: string
+  readonly isSkeleton: boolean
+}
+
+export function getEntryDirection(
+  from: DisplayedPage,
+  to: DisplayedPage,
+): NavigationDirection | undefined {
+  if (from.pathname === to.pathname) return undefined
+  return getNavigationDirection(from.pathname, to.pathname)
+}

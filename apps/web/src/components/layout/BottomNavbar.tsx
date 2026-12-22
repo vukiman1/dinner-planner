@@ -1,15 +1,14 @@
 import clsx from 'clsx'
 import type { ReactElement } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { NavigationIcon } from '@/components/layout/NavigationIcon'
 import { NAVIGATION_TABS } from '@/config/navigation-tabs'
 
-export function BottomNavbar(): ReactElement {
-  const { pathname } = useLocation()
-  const activeIndex = NAVIGATION_TABS.findIndex(
-    ({ path, childPath }) => pathname === path || pathname === childPath,
-  )
+interface BottomNavbarProps {
+  readonly activeTabIndex: number
+}
 
+export function BottomNavbar({ activeTabIndex }: BottomNavbarProps): ReactElement {
   return (
     <nav
       aria-label="Điều hướng chính"
@@ -20,12 +19,12 @@ export function BottomNavbar(): ReactElement {
           aria-hidden
           style={{
             width: `${100 / NAVIGATION_TABS.length}%`,
-            transform: `translateX(${activeIndex * 100}%)`,
+            transform: `translateX(${activeTabIndex * 100}%)`,
           }}
           className="absolute inset-y-0 left-0 rounded-full border border-white/25 bg-glass-active transition-transform duration-(--duration-navigation) ease-smooth motion-reduce:transition-none"
         />
         {NAVIGATION_TABS.map(({ path, label, iconPath }, index) => {
-          const isActive = index === activeIndex
+          const isActive = index === activeTabIndex
           return (
             <Link
               key={path}
