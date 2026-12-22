@@ -3,28 +3,23 @@ import type { ReactElement } from 'react'
 import { DishPicker } from '@/components/dish/DishPicker'
 import { Sheet } from '@/components/ui/Sheet'
 import type { DishSwap } from '@/hooks/useDishSwap'
+import type { SheetState } from '@/hooks/useSheet'
 
 interface DishSwapSheetProps {
-  readonly swap: DishSwap | null
-  readonly isOpen: boolean
-  readonly onClose: () => void
+  readonly sheet: SheetState<DishSwap>
   readonly onPick: (dish: Dish) => void
 }
 
-export function DishSwapSheet({
-  swap,
-  isOpen,
-  onClose,
-  onPick,
-}: DishSwapSheetProps): ReactElement | null {
-  if (!swap) return null
+export function DishSwapSheet({ sheet, onPick }: DishSwapSheetProps): ReactElement | null {
+  if (!sheet.content) return null
+  const { replacedDish, candidates } = sheet.content.value
 
   return (
-    <Sheet isOpen={isOpen} title={`Đổi ${swap.replacedDish.name}`} onClose={onClose}>
+    <Sheet isOpen={sheet.isOpen} title={`Đổi ${replacedDish.name}`} onClose={sheet.close}>
       <DishPicker
-        key={swap.id}
-        dishes={swap.candidates}
-        initialKind={swap.replacedDish.kind}
+        key={sheet.content.key}
+        dishes={candidates}
+        initialKind={replacedDish.kind}
         onPick={onPick}
       />
     </Sheet>

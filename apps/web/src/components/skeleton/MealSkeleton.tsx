@@ -6,18 +6,19 @@ import { Section } from '@/components/ui/Section'
 import { SkeletonList } from '@/components/ui/SkeletonList'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
-import { useToday } from '@/hooks/useToday'
 import { formatLongDate } from '@/lib/format-date'
 
 const DISH_COUNT = 2
 
-export function MealSkeleton(): ReactElement {
-  const today = useToday()
+interface MealSkeletonProps {
+  readonly date: Date
+}
 
+export function MealSkeleton({ date }: MealSkeletonProps): ReactElement {
   return (
     <Page
       title={PAGE_TITLES.meal}
-      eyebrow={formatLongDate(today)}
+      eyebrow={formatLongDate(date)}
       backFallbackPath={ROUTE_PATHS.today}
     >
       <div className="flex flex-col gap-3">

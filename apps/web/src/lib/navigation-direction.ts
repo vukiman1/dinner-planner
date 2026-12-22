@@ -1,3 +1,4 @@
+import { matchPath } from 'react-router-dom'
 import { NAVIGATION_TABS } from '@/config/navigation-tabs'
 import { ROUTE_PATHS } from '@/config/route-paths'
 
@@ -5,6 +6,8 @@ export enum NavigationDirection {
   Forward = 'forward',
   Back = 'back',
 }
+
+const MEAL_PATHS = [ROUTE_PATHS.meal, ROUTE_PATHS.plannedMeal]
 
 enum PageDepth {
   Tab,
@@ -18,7 +21,8 @@ function findTabIndex(pathname: string): number {
 
 function getPageDepth(pathname: string): PageDepth {
   if (findTabIndex(pathname) !== -1) return PageDepth.Tab
-  return pathname === ROUTE_PATHS.meal ? PageDepth.Meal : PageDepth.Dish
+  const isMeal = MEAL_PATHS.some((path) => matchPath(path, pathname))
+  return isMeal ? PageDepth.Meal : PageDepth.Dish
 }
 
 export function getNavigationDirection(

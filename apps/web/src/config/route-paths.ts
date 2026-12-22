@@ -3,6 +3,7 @@ export const ROUTE_PATHS = {
   meal: '/meal',
   ingredients: '/ingredients',
   week: '/week',
+  plannedMeal: '/week/:date',
   library: '/library',
   newDish: '/library/new',
   dish: '/library/:dishId',

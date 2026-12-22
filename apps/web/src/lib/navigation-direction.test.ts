@@ -29,6 +29,12 @@ it('moves back from a dish to its meal', () => {
   expect(getNavigationDirection('/library/dish-1', '/meal')).toBe(NavigationDirection.Back)
 })
 
+it('moves back from a dish to its planned meal', () => {
+  expect(getNavigationDirection('/library/dish-1', '/week/2026-12-23')).toBe(
+    NavigationDirection.Back,
+  )
+})
+
 it('slides the skeleton of the next page in', () => {
   const direction = getEntryDirection(
     { pathname: '/', isSkeleton: false },

@@ -1,48 +1,37 @@
 import type { Dish } from '@dinner-planner/shared/dish'
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { getMealUrl } from '@/lib/meal-url'
+import { useSheet } from '@/hooks/useSheet'
+import type { SheetState } from '@/hooks/useSheet'
 import { replaceDishId } from '@/lib/replace-dish-id'
 
 export interface DishSwap {
-  readonly id: number
   readonly replacedDish: Dish
   readonly candidates: readonly Dish[]
 }
 
 interface DishSwapControls {
-  readonly swap: DishSwap | null
-  readonly isPicking: boolean
+  readonly sheet: SheetState<DishSwap>
   readonly startSwap: (replacedDish: Dish) => void
-  readonly cancelSwap: () => void
   readonly finishSwap: (newDish: Dish) => void
 }
 
 export function useDishSwap(
   mealDishes: readonly Dish[],
   allDishes: readonly Dish[],
+  onSwap: (dishIds: readonly string[]) => void,
 ): DishSwapControls {
-  const navigate = useNavigate()
-  const [swap, setSwap] = useState<DishSwap | null>(null)
-  const [isPicking, setIsPicking] = useState(false)
+  const sheet = useSheet<DishSwap>()
 
   function startSwap(replacedDish: Dish): void {
     const candidates = allDishes.filter((dish) => !mealDishes.includes(dish))
-    setSwap({ id: (swap?.id ?? 0) + 1, replacedDish, candidates })
-    setIsPicking(true)
-  }
-
-  function cancelSwap(): void {
-    setIsPicking(false)
+    sheet.open({ replacedDish, candidates })
   }
 
   function finishSwap(newDish: Dish): void {
-    if (!swap) return
+    if (!sheet.content) return
     const dishIds = mealDishes.map(({ id }) => id)
-    const newMealUrl = getMealUrl(replaceDishId(dishIds, swap.replacedDish.id, newDish.id))
-    setIsPicking(false)
-    void navigate(newMealUrl, { replace: true, preventScrollReset: true })
+    sheet.close()
+    onSwap(replaceDishId(dishIds, sheet.content.value.replacedDish.id, newDish.id))
   }
 
-  return { swap, isPicking, startSwap, cancelSwap, finishSwap }
+  return { sheet, startSwap, finishSwap }
 }

@@ -22,6 +22,11 @@ export const NAVIGATION_TABS: readonly NavigationTab[] = [
     iconPath: HOME_ICON_PATH,
   },
   { path: ROUTE_PATHS.ingredients, label: 'Nguyên liệu', iconPath: BASKET_ICON_PATH },
-  { path: ROUTE_PATHS.week, label: 'Lịch tuần', iconPath: CALENDAR_ICON_PATH },
+  {
+    path: ROUTE_PATHS.week,
+    childPath: ROUTE_PATHS.plannedMeal,
+    label: 'Lịch tuần',
+    iconPath: CALENDAR_ICON_PATH,
+  },
   { path: ROUTE_PATHS.library, label: 'Thư viện', iconPath: GRID_ICON_PATH },
 ]
