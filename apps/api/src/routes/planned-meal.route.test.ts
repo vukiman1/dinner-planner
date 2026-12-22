@@ -1,4 +1,4 @@
-import { DishKind, DishStatus } from '@dinner-planner/shared/dish'
+import { DishKind } from '@dinner-planner/shared/dish'
 import type { NewDish } from '@dinner-planner/shared/dish'
 import type { MealPlanChange, PlannedMeal } from '@dinner-planner/shared/planned-meal'
 import type { Express } from 'express'
@@ -15,11 +15,7 @@ const UNKNOWN_DISH_ID = '2c1f3c39-6d8f-4c8c-9a53-0a6f3a1f5d11'
 const DISH: NewDish = {
   name: 'Canh cải',
   kind: DishKind.Soup,
-  status: DishStatus.CanCook,
-  tags: [],
   cookingMinutes: 15,
-  servings: 2,
-  isGoodNextDay: false,
   ingredients: [],
   steps: [],
   nutritionPerServing: null,

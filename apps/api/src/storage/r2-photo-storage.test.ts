@@ -9,11 +9,7 @@ const PHOTO = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x01])
 const DISH_JSON = JSON.stringify({
   name: 'Gà kho gừng',
   kind: 'main',
-  status: 'can_cook',
-  tags: [],
   cookingMinutes: 40,
-  servings: 2,
-  isGoodNextDay: true,
   ingredients: [],
   steps: [],
   nutritionPerServing: null,

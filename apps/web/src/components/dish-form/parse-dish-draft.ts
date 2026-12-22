@@ -1,4 +1,4 @@
-import { DishStatus, newDishSchema } from '@dinner-planner/shared/dish'
+import { newDishSchema } from '@dinner-planner/shared/dish'
 import type { NewDish } from '@dinner-planner/shared/dish'
 import type { DishDraft, IngredientDraft } from '@/components/dish-form/dish-draft'
 
@@ -7,13 +7,6 @@ const FIELD_ERROR_MESSAGES = {
   cookingMinutes: 'Nhập số phút, từ 1 trở lên',
   ingredients: 'Mỗi nguyên liệu cần có tên, số lượng phải là số lớn hơn 0',
   nutritionPerServing: 'Calo phải là số',
-} as const
-
-const FIELDS_NOT_ASKED = {
-  status: DishStatus.CanCook,
-  tags: [],
-  servings: 2,
-  isGoodNextDay: false,
 } as const
 
 type DishDraftField = keyof typeof FIELD_ERROR_MESSAGES
@@ -26,7 +19,6 @@ type DishDraftResult =
 export function parseDishDraft(draft: DishDraft): DishDraftResult {
   const calories = parseOptionalNumber(draft.calories)
   const result = newDishSchema.safeParse({
-    ...FIELDS_NOT_ASKED,
     name: draft.name,
     kind: draft.kind,
     cookingMinutes: parseOptionalNumber(draft.cookingMinutes),

@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto'
 import { API_PATHS } from '@dinner-planner/shared/api-paths'
-import { DishTag, QUICK_DISH_MAX_MINUTES } from '@dinner-planner/shared/dish'
 import type { Dish, NewDish } from '@dinner-planner/shared/dish'
 import type { DishRepository } from '../repositories/dish.repository'
 import type { StoredDish } from '../repositories/dish-row.mapper'
@@ -34,13 +33,7 @@ export class DishService {
     const photoFileName = photo ? await this.photoService.savePhoto(photo) : null
 
     try {
-      this.dishRepository.insert({
-        ...newDish,
-        id,
-        photoFileName,
-        isFavorite: false,
-        tags: resolveTags(newDish),
-      })
+      this.dishRepository.insert({ ...newDish, id, photoFileName })
     } catch (error) {
       if (photoFileName) await this.photoService.removePhoto(photoFileName)
       throw error
@@ -48,18 +41,6 @@ export class DishService {
 
     return this.getDish(id)
   }
-
-  setFavorite(id: string, isFavorite: boolean): Dish {
-    this.dishRepository.updateFavorite(id, isFavorite)
-    return this.getDish(id)
-  }
-}
-
-function resolveTags({ tags, cookingMinutes }: NewDish): DishTag[] {
-  const resolvedTags = new Set(tags)
-  if (cookingMinutes <= QUICK_DISH_MAX_MINUTES) resolvedTags.add(DishTag.Quick)
-  else resolvedTags.delete(DishTag.Quick)
-  return [...resolvedTags]
 }
 
 function toDish({ photoFileName, ...dish }: StoredDish): Dish {

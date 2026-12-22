@@ -1,4 +1,4 @@
-import { DishKind, DishStatus } from '@dinner-planner/shared/dish'
+import { DishKind } from '@dinner-planner/shared/dish'
 import { expect, it } from 'vitest'
 import { suggestMeals } from '@/lib/suggest-meals'
 import { createDish } from '@/test-support/create-dish'
@@ -38,9 +38,4 @@ it('suggests a main dish alone when there is no side dish', () => {
 
 it('uses the longest cooking time in the meal', () => {
   expect(suggestMeals([MAINS[0], SOUP], SEED)[0].cookingMinutes).toBe(SOUP.cookingMinutes)
-})
-
-it('leaves out dishes the cook only wants to try', () => {
-  const untriedDish = createDish({ status: DishStatus.WantToTry })
-  expect(suggestMeals([untriedDish], SEED)).toEqual([])
 })

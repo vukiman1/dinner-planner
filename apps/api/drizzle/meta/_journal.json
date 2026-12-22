@@ -15,6 +15,13 @@
       "when": 1797944584584,
       "tag": "0001_planned_meals",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797957014103,
+      "tag": "0002_drop_unused_dish_fields",
+      "breakpoints": true
     }
   ]
 }

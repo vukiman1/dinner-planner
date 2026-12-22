@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { dishSchema, DishKind, DishStatus, DishTag } from '@dinner-planner/shared/dish'
+import { dishSchema, DishKind } from '@dinner-planner/shared/dish'
 import type { NewDish } from '@dinner-planner/shared/dish'
 import type { Express } from 'express'
 import request from 'supertest'
@@ -15,11 +15,7 @@ const UNKNOWN_DISH_ID = '2c1f3c39-6d8f-4c8c-9a53-0a6f3a1f5d11'
 const GINGER_CHICKEN: NewDish = {
   name: 'Gà kho gừng',
   kind: DishKind.Main,
-  status: DishStatus.CanCook,
-  tags: [DishTag.Healthy],
   cookingMinutes: 40,
-  servings: 2,
-  isGoodNextDay: true,
   ingredients: [
     { name: 'Thịt gà', quantity: 400, unit: 'g' },
     { name: 'Gừng', quantity: null, unit: null },
@@ -43,7 +39,6 @@ it('returns a created dish with its ingredients and steps in order', async () =>
     ...GINGER_CHICKEN,
     id: created.body.id,
     photoUrl: null,
-    isFavorite: false,
   })
 })
 
@@ -104,22 +99,6 @@ it.each([
   expect(response.status).toBe(400)
 })
 
-it('tags a dish as quick when it takes at most 30 minutes', async () => {
-  const response = await postDish(createTestApp(), { ...GINGER_CHICKEN, cookingMinutes: 30 })
-
-  expect(response.body.tags).toContain(DishTag.Quick)
-})
-
-it('drops the quick tag when a dish takes longer than 30 minutes', async () => {
-  const response = await postDish(createTestApp(), {
-    ...GINGER_CHICKEN,
-    cookingMinutes: 31,
-    tags: [DishTag.Quick],
-  })
-
-  expect(response.body.tags).toEqual([])
-})
-
 it('reuses an ingredient whose name differs only by letter case', async () => {
   const app = createTestApp()
   const tofu = { name: 'Đậu hũ', quantity: 1, unit: 'miếng' }
@@ -133,25 +112,10 @@ it('reuses an ingredient whose name differs only by letter case', async () => {
   expect(response.body.ingredients[0].name).toBe('Đậu hũ')
 })
 
-it('remembers whether a dish is a favorite', async () => {
-  const app = createTestApp()
-  const { body: dish } = await postDish(app, GINGER_CHICKEN)
-
-  await request(app).put(`/api/dishes/${dish.id}/favorite`).send({ isFavorite: true })
-  const response = await request(app).get(`/api/dishes/${dish.id}`)
-
-  expect(response.body.isFavorite).toBe(true)
-})
-
 it('reports a missing dish', async () => {
-  const app = createTestApp()
+  const response = await request(createTestApp()).get(`/api/dishes/${UNKNOWN_DISH_ID}`)
 
-  const fetched = await request(app).get(`/api/dishes/${UNKNOWN_DISH_ID}`)
-  const favorited = await request(app)
-    .put(`/api/dishes/${UNKNOWN_DISH_ID}/favorite`)
-    .send({ isFavorite: true })
-
-  expect([fetched.status, favorited.status]).toEqual([404, 404])
+  expect(response.status).toBe(404)
 })
 
 it.each([UNKNOWN_DISH_ID + '.jpg', '..%2Fdinner-planner.db'])(

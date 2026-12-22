@@ -1,4 +1,4 @@
-import type { DishKind, DishStatus, DishTag } from '@dinner-planner/shared/dish'
+import type { DishKind } from '@dinner-planner/shared/dish'
 import { relations } from 'drizzle-orm'
 import { integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
@@ -6,12 +6,8 @@ export const dishes = sqliteTable('dishes', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
   kind: text('kind').$type<DishKind>().notNull(),
-  status: text('status').$type<DishStatus>().notNull(),
   photoFileName: text('photo_file_name'),
   cookingMinutes: integer('cooking_minutes').notNull(),
-  servings: integer('servings').notNull(),
-  isFavorite: integer('is_favorite', { mode: 'boolean' }).notNull(),
-  isGoodNextDay: integer('is_good_next_day', { mode: 'boolean' }).notNull(),
   calories: real('calories'),
   proteinGrams: real('protein_grams'),
   fiberGrams: real('fiber_grams'),
@@ -54,15 +50,6 @@ export const dishSteps = sqliteTable(
   (table) => [primaryKey({ columns: [table.dishId, table.position] })],
 )
 
-export const dishTags = sqliteTable(
-  'dish_tags',
-  {
-    dishId: dishIdColumn(),
-    tag: text('tag').$type<DishTag>().notNull(),
-  },
-  (table) => [primaryKey({ columns: [table.dishId, table.tag] })],
-)
-
 export const plannedMealDishes = sqliteTable(
   'planned_meal_dishes',
   {
@@ -76,7 +63,6 @@ export const plannedMealDishes = sqliteTable(
 export const dishesRelations = relations(dishes, ({ many }) => ({
   ingredients: many(dishIngredients),
   steps: many(dishSteps),
-  tags: many(dishTags),
 }))
 
 export const dishIngredientsRelations = relations(dishIngredients, ({ one }) => ({
@@ -89,8 +75,4 @@ export const dishIngredientsRelations = relations(dishIngredients, ({ one }) => 
 
 export const dishStepsRelations = relations(dishSteps, ({ one }) => ({
   dish: one(dishes, { fields: [dishSteps.dishId], references: [dishes.id] }),
-}))
-
-export const dishTagsRelations = relations(dishTags, ({ one }) => ({
-  dish: one(dishes, { fields: [dishTags.dishId], references: [dishes.id] }),
 }))

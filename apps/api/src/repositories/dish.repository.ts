@@ -1,13 +1,12 @@
 import { asc, desc, eq } from 'drizzle-orm'
 import type { Database } from '../database/connection'
-import { dishes, dishIngredients, dishSteps, dishTags, ingredients } from '../database/schema'
+import { dishes, dishIngredients, dishSteps, ingredients } from '../database/schema'
 import { toDishColumns, toStoredDish } from './dish-row.mapper'
 import type { StoredDish } from './dish-row.mapper'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 const DISH_DETAILS = {
-  tags: true,
   ingredients: { with: { ingredient: true }, orderBy: asc(dishIngredients.position) },
   steps: { orderBy: asc(dishSteps.position) },
 } as const
@@ -38,10 +37,6 @@ export class DishRepository {
       insertDishDetails(transaction, dish)
     })
   }
-
-  updateFavorite(id: string, isFavorite: boolean): void {
-    this.database.update(dishes).set({ isFavorite }).where(eq(dishes.id, id)).run()
-  }
 }
 
 function insertDishDetails(transaction: Transaction, dish: StoredDish): void {
@@ -54,9 +49,6 @@ function insertDishDetails(transaction: Transaction, dish: StoredDish): void {
   })
   dish.steps.forEach((content, position) => {
     transaction.insert(dishSteps).values({ dishId: dish.id, position, content }).run()
-  })
-  dish.tags.forEach((tag) => {
-    transaction.insert(dishTags).values({ dishId: dish.id, tag }).run()
   })
 }
 

@@ -1,4 +1,4 @@
-import { dishFavoriteSchema, newDishSchema } from '@dinner-planner/shared/dish'
+import { newDishSchema } from '@dinner-planner/shared/dish'
 import type { Dish } from '@dinner-planner/shared/dish'
 import { HttpStatus } from '@dinner-planner/shared/http-status'
 import { Router } from 'express'
@@ -35,11 +35,6 @@ export function createDishRouter(dishService: DishService): Router {
 
   router.get('/:dishId', (request: Request<DishParams>, response: Response<Dish>): void => {
     response.json(dishService.getDish(request.params.dishId))
-  })
-
-  router.put('/:dishId/favorite', (request: Request<DishParams>, response: Response<Dish>): void => {
-    const { isFavorite } = parseRequest(dishFavoriteSchema, request.body)
-    response.json(dishService.setFavorite(request.params.dishId, isFavorite))
   })
 
   return router
