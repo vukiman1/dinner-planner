@@ -23,6 +23,7 @@
 
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-navigation: 500ms;
+  --duration-sheet: 400ms;
 
   --animate-tab-pop: tab-pop 380ms ease-out;
 
@@ -59,6 +60,10 @@
   }
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
@@ -69,14 +74,59 @@ body {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background:
-      radial-gradient(70% 20% at 0% 97%, #c3d3ec99, #c3d3ec45 50%, #c3d3ec00),
-      radial-gradient(65% 20% at 100% 76%, #d1e6b199, #d1e6b145 50%, #d1e6b100),
-      radial-gradient(85% 20% at 50% 84%, #f3eadfb2, #f3eadf4f 50%, #f3eadf00),
-      radial-gradient(85% 26% at 30% 48%, #f5eff5e5, #f5eff567 50%, #f5eff500),
-      radial-gradient(80% 34% at 102% 20%, #becfebbf, #becfeb57 50%, #becfeb00),
-      radial-gradient(80% 32% at 20% 10%, #f8f8fd, #f8f8fd73 50%, #f8f8fd00),
-      linear-gradient(#e3e9f4, #e9e9f0 45%, #e9e9ea 80%, #dce3ef);
+    @apply page-background;
+  }
+}
+
+@utility page-background {
+  background:
+    radial-gradient(70% 20% at 0% 97%, #c3d3ec99, #c3d3ec45 50%, #c3d3ec00),
+    radial-gradient(65% 20% at 100% 76%, #d1e6b199, #d1e6b145 50%, #d1e6b100),
+    radial-gradient(85% 20% at 50% 84%, #f3eadfb2, #f3eadf4f 50%, #f3eadf00),
+    radial-gradient(85% 26% at 30% 48%, #f5eff5e5, #f5eff567 50%, #f5eff500),
+    radial-gradient(80% 34% at 102% 20%, #becfebbf, #becfeb57 50%, #becfeb00),
+    radial-gradient(80% 32% at 20% 10%, #f8f8fd, #f8f8fd73 50%, #f8f8fd00),
+    linear-gradient(#e3e9f4, #e9e9f0 45%, #e9e9ea 80%, #dce3ef);
+}
+
+@utility sheet {
+  transform: translateY(100%);
+  transition:
+    transform var(--duration-sheet) var(--ease-smooth),
+    overlay var(--duration-sheet) allow-discrete,
+    display var(--duration-sheet) allow-discrete;
+
+  &::backdrop {
+    background: transparent;
+    transition:
+      background-color var(--duration-sheet),
+      overlay var(--duration-sheet) allow-discrete,
+      display var(--duration-sheet) allow-discrete;
+  }
+
+  &[open] {
+    transform: none;
+
+    &::backdrop {
+      background: rgb(24 27 32 / 0.4);
+    }
+  }
+
+  @starting-style {
+    &[open] {
+      transform: translateY(100%);
+    }
+
+    &[open]::backdrop {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::backdrop {
+      transition: none;
+    }
   }
 }
 
@@ -129,6 +179,10 @@ body {
     rgb(255 255 255 / 0.6)
   );
   box-shadow: var(--shadow-glass);
+}
+
+@utility dish-row {
+  @apply glass-card flex items-center gap-3 rounded-3xl p-2 pr-3.5;
 }
 
 @utility glass-surface {

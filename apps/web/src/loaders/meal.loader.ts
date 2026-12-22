@@ -3,14 +3,13 @@ import { redirect } from 'react-router-dom'
 import type { LoaderFunctionArgs } from 'react-router-dom'
 import { fetchDishes } from '@/api/dish.api'
 import { ROUTE_PATHS } from '@/config/route-paths'
+import { findDishesByIds } from '@/lib/find-dishes-by-ids'
 import { readMealDishIds } from '@/lib/meal-url'
 
-export async function loadMealDishes({ request }: LoaderFunctionArgs): Promise<Dish[]> {
+export async function loadDishesForMeal({ request }: LoaderFunctionArgs): Promise<Dish[]> {
   const dishes = await fetchDishes()
-  const mealDishes = readMealDishIds(request.url)
-    .map((id) => dishes.find((dish) => dish.id === id))
-    .filter((dish) => dish !== undefined)
+  const mealDishIds = readMealDishIds(new URL(request.url).searchParams)
 
-  if (mealDishes.length === 0) throw redirect(ROUTE_PATHS.today)
-  return mealDishes
+  if (findDishesByIds(dishes, mealDishIds).length === 0) throw redirect(ROUTE_PATHS.today)
+  return dishes
 }

@@ -7,6 +7,7 @@ import { IngredientShortcut } from '@/components/meal/IngredientShortcut'
 import { MealList } from '@/components/meal/MealList'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { GlassButton } from '@/components/ui/GlassButton'
 import { Section } from '@/components/ui/Section'
 import { ICON_SIZES } from '@/config/icon-sizes'
 import { PAGE_TITLES } from '@/config/page-titles'
@@ -46,14 +47,10 @@ export function TodayPage(): ReactElement {
   }
 
   const shuffleButton = (
-    <button
-      type="button"
-      onClick={shuffleMeals}
-      className="glass-pill relative flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-xs font-semibold after:absolute after:-inset-1.5"
-    >
+    <GlassButton onClick={shuffleMeals}>
       Gợi ý khác
       <ArrowsLeftRightIcon aria-hidden size={ICON_SIZES.small} />
-    </button>
+    </GlassButton>
   )
 
   return (

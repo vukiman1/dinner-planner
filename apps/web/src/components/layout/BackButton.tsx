@@ -1,6 +1,7 @@
 import { CaretLeftIcon } from '@phosphor-icons/react'
 import type { ReactElement } from 'react'
 import { useLocation, useNavigate, useNavigation } from 'react-router-dom'
+import { GlassButton } from '@/components/ui/GlassButton'
 import { ICON_SIZES } from '@/config/icon-sizes'
 
 const INITIAL_LOCATION_KEY = 'default'
@@ -27,13 +28,8 @@ export function BackButton({ fallbackPath }: BackButtonProps): ReactElement {
   }
 
   return (
-    <button
-      type="button"
-      aria-label="Quay lại"
-      onClick={goBack}
-      className="glass-pill relative flex size-10 shrink-0 items-center justify-center after:absolute after:-inset-1"
-    >
+    <GlassButton isRound accessibleLabel="Quay lại" onClick={goBack}>
       <CaretLeftIcon aria-hidden weight="bold" size={ICON_SIZES.medium} />
-    </button>
+    </GlassButton>
   )
 }

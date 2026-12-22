@@ -7,6 +7,6 @@ export function getMealUrl(dishIds: readonly string[]): string {
   return `${ROUTE_PATHS.meal}?${searchParams}`
 }
 
-export function readMealDishIds(url: string): string[] {
-  return new URL(url).searchParams.getAll(DISH_PARAM)
+export function readMealDishIds(searchParams: URLSearchParams): string[] {
+  return searchParams.getAll(DISH_PARAM)
 }

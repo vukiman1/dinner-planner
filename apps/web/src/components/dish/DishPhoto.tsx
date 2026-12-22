@@ -25,14 +25,14 @@ export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
 
   if (!dish.photoUrl || status === PhotoStatus.Failed) {
     return (
-      <div className="flex size-full items-center justify-center bg-brand-soft text-brand">
+      <span className="flex size-full items-center justify-center bg-brand-soft text-brand">
         <CookingPotIcon aria-hidden size={ICON_SIZES.large} />
-      </div>
+      </span>
     )
   }
 
   return (
-    <div className={clsx('size-full', isLoading && 'bg-ink/8 motion-safe:animate-pulse')}>
+    <span className={clsx('block size-full', isLoading && 'bg-ink/8 motion-safe:animate-pulse')}>
       <img
         ref={showCachedPhoto}
         src={dish.photoUrl}
@@ -44,6 +44,6 @@ export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
           isLoading && 'opacity-0',
         )}
       />
-    </div>
+    </span>
   )
 }

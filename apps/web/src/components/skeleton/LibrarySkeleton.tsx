@@ -13,7 +13,7 @@ export function LibrarySkeleton(): ReactElement {
       title={PAGE_TITLES.library}
       action={<Skeleton className="h-11 w-32 shrink-0 rounded-xl" />}
     >
-      <Skeleton className="mb-3 h-11 rounded-xl" />
+      <Skeleton className="mb-3 h-13 rounded-3xl" />
       <Skeleton className="mb-1 h-11 w-4/5 rounded-full" />
       <Skeleton className="mb-5 h-11 rounded-full" />
       <SkeletonList count={DISH_COUNT} className="grid grid-cols-2 gap-3">

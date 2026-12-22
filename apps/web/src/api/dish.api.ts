@@ -1,16 +1,16 @@
 import { API_PATHS } from '@dinner-planner/shared/api-paths'
 import { dishSchema } from '@dinner-planner/shared/dish'
 import type { Dish, DishFavorite, NewDish } from '@dinner-planner/shared/dish'
-import { requestJson } from '@/api/http-client'
+import { getJson, requestJson } from '@/api/http-client'
 
 const PHOTO_FILE_NAME = 'photo.jpg'
 
 export function fetchDishes(): Promise<Dish[]> {
-  return requestJson(API_PATHS.dishes, dishSchema.array())
+  return getJson(API_PATHS.dishes, dishSchema.array())
 }
 
 export function fetchDish(id: string): Promise<Dish> {
-  return requestJson(dishPath(id), dishSchema)
+  return getJson(dishPath(id), dishSchema)
 }
 
 export function createDish(newDish: NewDish, photo: Blob | null): Promise<Dish> {

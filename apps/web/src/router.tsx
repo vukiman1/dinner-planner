@@ -4,7 +4,8 @@ import { RootLayout } from '@/components/layout/RootLayout'
 import { InitialPageSkeleton } from '@/components/skeleton/InitialPageSkeleton'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { loadDish } from '@/loaders/dish.loader'
-import { loadMealDishes } from '@/loaders/meal.loader'
+import { loadDishesForMeal } from '@/loaders/meal.loader'
+import { shouldRevalidateDishes } from '@/loaders/should-revalidate-dishes'
 import { DishPage } from '@/pages/DishPage'
 import { ErrorPage } from '@/pages/ErrorPage'
 import { IngredientsPage } from '@/pages/IngredientsPage'
@@ -24,15 +25,15 @@ export const router = createBrowserRouter([
         path: ROUTE_PATHS.today,
         element: <TodayPage />,
         loader: fetchDishes,
-        shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
-          currentUrl.search === nextUrl.search && defaultShouldRevalidate,
+        shouldRevalidate: shouldRevalidateDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
       },
       {
         path: ROUTE_PATHS.meal,
         element: <MealPage />,
-        loader: loadMealDishes,
+        loader: loadDishesForMeal,
+        shouldRevalidate: shouldRevalidateDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
       },
