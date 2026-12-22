@@ -145,7 +145,11 @@ body {
 }
 
 @utility button-primary {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-white disabled:opacity-60;
+  @apply inline-flex min-h-13.5 items-center justify-center gap-2 rounded-3xl bg-brand px-6 font-semibold text-white disabled:opacity-60;
+}
+
+@utility button-primary-compact {
+  @apply relative inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white after:absolute after:-inset-0.5;
 }
 
 @utility page-slide-in {

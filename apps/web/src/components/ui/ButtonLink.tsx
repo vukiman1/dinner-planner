@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom'
 
 interface ButtonLinkProps {
   readonly to: string
+  readonly isCompact?: boolean
   readonly children: ReactNode
 }
 
-export function ButtonLink({ to, children }: ButtonLinkProps): ReactElement {
+export function ButtonLink({ to, isCompact = false, children }: ButtonLinkProps): ReactElement {
   return (
-    <Link to={to} className="button-primary">
+    <Link to={to} className={isCompact ? 'button-primary-compact' : 'button-primary'}>
       {children}
     </Link>
   )

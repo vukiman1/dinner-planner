@@ -2,11 +2,11 @@ import type { Dish, DishKind } from '@dinner-planner/shared/dish'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import type { ReactElement } from 'react'
-import { DishKindFilter } from '@/components/dish/DishKindFilter'
+import { DishFilterBar } from '@/components/dish/DishFilterBar'
 import { DishSummary } from '@/components/dish/DishSummary'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { SearchField } from '@/components/ui/SearchField'
 import { EMPTY_DISH_FILTER, filterDishes } from '@/lib/filter-dishes'
+import type { DishFilter } from '@/lib/filter-dishes'
 
 interface DishPickerProps {
   readonly dishes: readonly Dish[]
@@ -15,14 +15,12 @@ interface DishPickerProps {
 }
 
 export function DishPicker({ dishes, initialKind, onPick }: DishPickerProps): ReactElement {
-  const [searchText, setSearchText] = useState('')
-  const [kind, setKind] = useState<DishKind | null>(initialKind)
-  const matchingDishes = filterDishes(dishes, { ...EMPTY_DISH_FILTER, searchText, kind })
+  const [filter, setFilter] = useState<DishFilter>({ ...EMPTY_DISH_FILTER, kind: initialKind })
+  const matchingDishes = filterDishes(dishes, filter)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <SearchField label="Tìm món" value={searchText} onChange={setSearchText} />
-      <DishKindFilter kind={kind} onChange={setKind} />
+      <DishFilterBar filter={filter} onChange={setFilter} />
       {matchingDishes.length === 0 ? (
         <EmptyState
           icon={MagnifyingGlassIcon}

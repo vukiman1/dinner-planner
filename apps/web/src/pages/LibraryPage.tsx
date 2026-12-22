@@ -19,13 +19,6 @@ export function LibraryPage(): ReactElement {
   const [filter, setFilter] = useState<DishFilter>(EMPTY_DISH_FILTER)
   const matchingDishes = filterDishes(dishes, filter)
 
-  const addDishLink = (
-    <ButtonLink to={ROUTE_PATHS.newDish}>
-      <PlusIcon aria-hidden size={ICON_SIZES.medium} />
-      Thêm món
-    </ButtonLink>
-  )
-
   if (dishes.length === 0) {
     return (
       <Page title={PAGE_TITLES.library}>
@@ -33,11 +26,18 @@ export function LibraryPage(): ReactElement {
           icon={BookOpenIcon}
           title="Chưa có món nào"
           description="Bắt đầu với những món bạn hay nấu nhất."
-          action={addDishLink}
+          action={<ButtonLink to={ROUTE_PATHS.newDish}>Thêm món</ButtonLink>}
         />
       </Page>
     )
   }
+
+  const addDishLink = (
+    <ButtonLink to={ROUTE_PATHS.newDish} isCompact>
+      <PlusIcon aria-hidden size={ICON_SIZES.small} weight="bold" />
+      Thêm món
+    </ButtonLink>
+  )
 
   return (
     <Page title={PAGE_TITLES.library} action={addDishLink}>
@@ -46,10 +46,10 @@ export function LibraryPage(): ReactElement {
         <EmptyState
           icon={MagnifyingGlassIcon}
           title="Không có món phù hợp"
-          description="Thử bỏ bớt bộ lọc hoặc tìm tên khác."
+          description="Thử chọn loại khác hoặc tìm tên khác."
         />
       ) : (
-        <ul className="grid grid-cols-2 gap-3">
+        <ul className="mt-3 grid grid-cols-2 gap-3">
           {matchingDishes.map((dish) => (
             <li key={dish.id}>
               <DishCard dish={dish} />

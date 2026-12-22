@@ -1,6 +1,6 @@
 import { API_PATHS } from '@dinner-planner/shared/api-paths'
 import { dishSchema } from '@dinner-planner/shared/dish'
-import type { Dish, DishFavorite, NewDish } from '@dinner-planner/shared/dish'
+import type { Dish, NewDish } from '@dinner-planner/shared/dish'
 import { getJson, requestJson } from '@/api/http-client'
 
 const PHOTO_FILE_NAME = 'photo.jpg'
@@ -18,14 +18,6 @@ export function createDish(newDish: NewDish, photo: Blob | null): Promise<Dish> 
   body.set('dish', JSON.stringify(newDish))
   if (photo) body.set('photo', photo, PHOTO_FILE_NAME)
   return requestJson(API_PATHS.dishes, dishSchema, { method: 'POST', body })
-}
-
-export function updateDishFavorite(id: string, isFavorite: boolean): Promise<Dish> {
-  return requestJson(`${dishPath(id)}/favorite`, dishSchema, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ isFavorite } satisfies DishFavorite),
-  })
 }
 
 function dishPath(id: string): string {
