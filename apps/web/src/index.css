@@ -133,15 +133,31 @@ body {
 }
 
 @utility field-input {
-  @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 aria-invalid:border-danger;
+  @apply glass-card h-11.5 w-full rounded-2xl px-4 placeholder:text-ink-soft aria-invalid:border-danger;
+}
+
+@utility field-card {
+  @apply glass-card rounded-3xl py-2 pr-1.5 pl-4.5;
+}
+
+@utility row-input {
+  @apply min-h-11 rounded-lg bg-transparent placeholder:text-ink-soft/70;
 }
 
 @utility field-label {
-  @apply mb-1.5 block text-sm font-medium;
+  @apply mb-1.5 block text-sm font-semibold;
 }
 
 @utility field-error {
   @apply mt-1 text-sm text-danger;
+}
+
+@utility chip {
+  @apply inline-flex min-h-10 shrink-0 items-center rounded-full border border-white/85 bg-glass px-4 text-sm font-semibold;
+}
+
+@utility chip-selected {
+  @apply border-brand bg-brand text-white;
 }
 
 @utility button-primary {

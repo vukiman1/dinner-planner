@@ -12,9 +12,9 @@ export function AddRowButton({ label, onClick }: AddRowButtonProps): ReactElemen
     <button
       type="button"
       onClick={onClick}
-      className="mt-2 flex min-h-11 items-center gap-1.5 font-semibold text-brand"
+      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand"
     >
-      <PlusIcon aria-hidden size={ICON_SIZES.medium} />
+      <PlusIcon aria-hidden weight="bold" size={ICON_SIZES.small} />
       {label}
     </button>
   )

@@ -13,10 +13,7 @@ export function ToggleChip({ isSelected, onToggle, children }: ToggleChipProps):
       type="button"
       aria-pressed={isSelected}
       onClick={onToggle}
-      className={clsx(
-        'min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold',
-        isSelected ? 'border-brand bg-brand text-white' : 'border-white/85 bg-glass',
-      )}
+      className={clsx('chip', isSelected && 'chip-selected')}
     >
       {children}
     </button>

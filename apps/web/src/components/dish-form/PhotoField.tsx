@@ -1,4 +1,5 @@
-import { CameraPlusIcon } from '@phosphor-icons/react'
+import { CameraIcon } from '@phosphor-icons/react'
+import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, ReactElement } from 'react'
 import { ICON_SIZES } from '@/config/icon-sizes'
@@ -34,12 +35,15 @@ export function PhotoField({ onChange }: PhotoFieldProps): ReactElement {
 
   return (
     <div>
-      <label className="flex aspect-video cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-line text-ink-soft has-focus-visible:outline-2 has-focus-visible:outline-brand">
+      <label className={clsx(
+          'relative flex cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-3xl text-sm font-semibold text-brand has-focus-visible:outline-2 has-focus-visible:outline-brand',
+          previewUrl ? 'aspect-video' : 'h-23 border-[1.5px] border-dashed border-brand/50 bg-glass',
+        )}>
         {previewUrl ? (
           <img src={previewUrl} alt="Ảnh món đã chọn" className="size-full object-cover" />
         ) : (
           <>
-            <CameraPlusIcon aria-hidden size={ICON_SIZES.large} />
+            <CameraIcon aria-hidden size={ICON_SIZES.large} />
             Thêm ảnh
           </>
         )}

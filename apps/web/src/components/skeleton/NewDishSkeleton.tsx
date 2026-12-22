@@ -10,9 +10,10 @@ const FIELD_COUNT = 5
 export function NewDishSkeleton(): ReactElement {
   return (
     <Page title={PAGE_TITLES.newDish} backFallbackPath={ROUTE_PATHS.library}>
-      <SkeletonList count={FIELD_COUNT} className="flex flex-col gap-6">
+      <Skeleton className="mb-3 h-23 rounded-3xl" />
+      <SkeletonList count={FIELD_COUNT} className="flex flex-col gap-3">
         <Skeleton className="mb-2.5 h-3.5 w-1/4 rounded-full" />
-        <Skeleton className="h-11 rounded-xl" />
+        <Skeleton className="h-11.5 rounded-2xl" />
       </SkeletonList>
     </Page>
   )

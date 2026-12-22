@@ -1,4 +1,4 @@
-import { DishKind, DishStatus } from '@dinner-planner/shared/dish'
+import { DishKind } from '@dinner-planner/shared/dish'
 import type { NewDish } from '@dinner-planner/shared/dish'
 import { useState } from 'react'
 import type { FormEvent, ReactElement } from 'react'
@@ -10,11 +10,9 @@ import type { DishDraftErrors } from '@/components/dish-form/parse-dish-draft'
 import { PhotoField } from '@/components/dish-form/PhotoField'
 import { StepsField } from '@/components/dish-form/StepsField'
 import { SubmitBar } from '@/components/dish-form/SubmitBar'
-import { TagsField } from '@/components/dish-form/TagsField'
-import { CheckboxField } from '@/components/ui/CheckboxField'
 import { ChoiceField } from '@/components/ui/ChoiceField'
 import { TextField } from '@/components/ui/TextField'
-import { DISH_KIND_LABELS, DISH_STATUS_LABELS, GOOD_NEXT_DAY_LABEL } from '@/config/dish-labels'
+import { DISH_KIND_LABELS } from '@/config/dish-labels'
 
 interface DishFormProps {
   readonly suggestedIngredientNames: readonly string[]
@@ -44,7 +42,7 @@ export function DishForm({ suggestedIngredientNames, onSubmit }: DishFormProps):
   }
 
   return (
-    <form noValidate onSubmit={(event) => void submit(event)} className="space-y-6">
+    <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-1 flex-col gap-3">
       <PhotoField onChange={setPhoto} />
       <TextField
         label="Tên món"
@@ -60,20 +58,22 @@ export function DishForm({ suggestedIngredientNames, onSubmit }: DishFormProps):
         value={draft.kind}
         onChange={(kind) => updateDraft({ kind })}
       />
-      <div className="flex gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <TextField
-          label="Thời gian nấu (phút)"
+          label="Thời gian nấu"
+          suffix="phút"
           inputMode="numeric"
           value={draft.cookingMinutes}
           onChange={(cookingMinutes) => updateDraft({ cookingMinutes })}
           error={errors.cookingMinutes}
         />
         <TextField
-          label="Số phần"
-          inputMode="numeric"
-          value={draft.servings}
-          onChange={(servings) => updateDraft({ servings })}
-          error={errors.servings}
+          label="Calo"
+          inputMode="decimal"
+          placeholder="Không bắt buộc"
+          value={draft.calories}
+          onChange={(calories) => updateDraft({ calories })}
+          error={errors.nutritionPerServing}
         />
       </div>
       <IngredientsField
@@ -83,27 +83,6 @@ export function DishForm({ suggestedIngredientNames, onSubmit }: DishFormProps):
         onChange={(ingredients) => updateDraft({ ingredients })}
       />
       <StepsField steps={draft.steps} onChange={(steps) => updateDraft({ steps })} />
-      <TagsField tags={draft.tags} onChange={(tags) => updateDraft({ tags })} />
-      <CheckboxField
-        label={GOOD_NEXT_DAY_LABEL}
-        isChecked={draft.isGoodNextDay}
-        onChange={(isGoodNextDay) => updateDraft({ isGoodNextDay })}
-      />
-      <ChoiceField
-        legend="Trạng thái"
-        options={Object.values(DishStatus)}
-        labels={DISH_STATUS_LABELS}
-        value={draft.status}
-        onChange={(status) => updateDraft({ status })}
-      />
-      <TextField
-        label="Calo mỗi phần (không bắt buộc)"
-        inputMode="decimal"
-        placeholder="420"
-        value={draft.calories}
-        onChange={(calories) => updateDraft({ calories })}
-        error={errors.nutritionPerServing}
-      />
       <SubmitBar isSaving={isSaving} hasErrors={Object.keys(errors).length > 0} />
     </form>
   )

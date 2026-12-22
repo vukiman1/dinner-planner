@@ -22,13 +22,13 @@ export function ChoiceField<Value extends string>({
   return (
     <fieldset>
       <legend className="field-label">{legend}</legend>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <label
             key={option}
             className={clsx(
-              'flex min-h-11 flex-1 items-center justify-center rounded-xl border has-focus-visible:outline-2 has-focus-visible:outline-brand',
-              option === value ? 'border-brand bg-brand-soft font-semibold text-brand' : 'border-line',
+              'chip relative has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand',
+              option === value && 'chip-selected',
             )}
           >
             <input

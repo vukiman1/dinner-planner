@@ -7,7 +7,7 @@ interface SubmitBarProps {
 
 export function SubmitBar({ isSaving, hasErrors }: SubmitBarProps): ReactElement {
   return (
-    <div className="sticky bottom-0 -mx-5 bg-linear-to-t from-canvas from-60% to-transparent px-5 pt-8 pb-safe-bottom">
+    <div className="sticky bottom-0 -mx-5 mt-auto -mb-8 bg-linear-to-t from-canvas from-80% to-transparent px-5 pt-8 pb-safe-bottom">
       {hasErrors && (
         <p role="alert" className="mb-2 text-center text-sm text-danger">
           Còn mục chưa đúng, bạn xem lại phía trên.

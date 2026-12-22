@@ -27,7 +27,6 @@ it('reads a decimal comma in an ingredient quantity', () => {
 it.each<[string, Partial<DishDraft>, string]>([
   ['a blank name', { name: ' ' }, 'name'],
   ['no cooking time', { cookingMinutes: '' }, 'cookingMinutes'],
-  ['zero servings', { servings: '0' }, 'servings'],
   [
     'an ingredient without a name',
     { ingredients: [{ key: 'a', name: '', quantity: '2', unit: 'củ' }] },

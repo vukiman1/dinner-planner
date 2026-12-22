@@ -30,52 +30,54 @@ export function IngredientsField({
   }
 
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="field-label">Nguyên liệu</legend>
       <datalist id={suggestionsId}>
         {suggestedNames.map((name) => (
           <option key={name} value={name} />
         ))}
       </datalist>
-      <ul className="space-y-2">
-        {ingredients.map(({ key, name, quantity, unit }) => (
-          <li key={key} className="flex gap-2">
-            <input
-              aria-label="Tên nguyên liệu"
-              placeholder="Thịt gà"
-              list={suggestionsId}
-              value={name}
-              onChange={(event) => updateIngredient(key, { name: event.target.value })}
-              className="field-input min-w-0 flex-1"
-            />
-            <input
-              aria-label="Số lượng"
-              placeholder="400"
-              inputMode="decimal"
-              value={quantity}
-              onChange={(event) => updateIngredient(key, { quantity: event.target.value })}
-              className="field-input w-17 shrink-0"
-            />
-            <input
-              aria-label="Đơn vị"
-              placeholder="g"
-              value={unit}
-              onChange={(event) => updateIngredient(key, { unit: event.target.value })}
-              className="field-input w-17 shrink-0"
-            />
-            <IconButton
-              icon={XIcon}
-              label="Xóa nguyên liệu"
-              onClick={() => onChange(ingredients.filter((ingredient) => ingredient.key !== key))}
-            />
-          </li>
-        ))}
-      </ul>
+      <div className="field-card">
+        <ul>
+          {ingredients.map(({ key, name, quantity, unit }) => (
+            <li key={key} className="flex items-center gap-1">
+              <input
+                aria-label="Tên nguyên liệu"
+                placeholder="Thịt gà"
+                list={suggestionsId}
+                value={name}
+                onChange={(event) => updateIngredient(key, { name: event.target.value })}
+                className="row-input min-w-0 flex-1"
+              />
+              <input
+                aria-label="Số lượng"
+                placeholder="400"
+                inputMode="decimal"
+                value={quantity}
+                onChange={(event) => updateIngredient(key, { quantity: event.target.value })}
+                className="row-input w-12 shrink-0 text-right"
+              />
+              <input
+                aria-label="Đơn vị"
+                placeholder="g"
+                value={unit}
+                onChange={(event) => updateIngredient(key, { unit: event.target.value })}
+                className="row-input w-14 shrink-0"
+              />
+              <IconButton
+                icon={XIcon}
+                label="Xóa nguyên liệu"
+                onClick={() => onChange(ingredients.filter((ingredient) => ingredient.key !== key))}
+              />
+            </li>
+          ))}
+        </ul>
+        <AddRowButton
+          label="Thêm nguyên liệu"
+          onClick={() => onChange([...ingredients, createIngredientDraft()])}
+        />
+      </div>
       {error && <p className="field-error">{error}</p>}
-      <AddRowButton
-        label="Thêm nguyên liệu"
-        onClick={() => onChange([...ingredients, createIngredientDraft()])}
-      />
     </fieldset>
   )
 }
