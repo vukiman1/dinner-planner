@@ -1,18 +1,18 @@
 import type { ReactElement } from 'react'
 import { IngredientListSkeleton } from '@/components/dish/IngredientListSkeleton'
-import { Page } from '@/components/layout/Page'
+import { PhotoPage } from '@/components/layout/PhotoPage'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { ROUTE_PATHS } from '@/config/route-paths'
 
 export function DishSkeleton(): ReactElement {
   return (
-    <Page
-      title={<Skeleton className="h-6 w-44 rounded-full" />}
-      backFallbackPath={ROUTE_PATHS.library}
-    >
-      <Skeleton className="aspect-video rounded-2xl" />
-      <Skeleton className="mt-5 mb-8 h-4 w-3/5 rounded-full" />
+    <PhotoPage photo={<Skeleton className="size-full" />} backFallbackPath={ROUTE_PATHS.library}>
+      <div>
+        <Skeleton className="h-8 w-44 rounded-full" />
+        <Skeleton className="mt-3 h-8.5 w-3/4 rounded-full" />
+      </div>
+      <Skeleton className="h-11.75 rounded-full" />
       <IngredientListSkeleton />
-    </Page>
+    </PhotoPage>
   )
 }

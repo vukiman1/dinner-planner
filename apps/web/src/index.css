@@ -11,6 +11,8 @@
   --color-glass: rgb(255 255 255 / 0.6);
   --color-glass-active: rgb(115 166 77 / 0.19);
 
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
+  --spacing-below-status-bar: calc(var(--spacing-safe-top) + 0.75rem);
   --spacing-safe-bottom: max(1rem, env(safe-area-inset-bottom));
   --spacing-navbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
   --spacing-navbar-height: 4.25rem;

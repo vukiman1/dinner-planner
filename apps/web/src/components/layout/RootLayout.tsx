@@ -18,7 +18,7 @@ export function RootLayout(): ReactElement {
   return (
     <div
       data-navigation-direction={direction}
-      className="mx-auto flex min-h-dvh max-w-md flex-col overflow-x-clip pt-[env(safe-area-inset-top)]"
+      className="mx-auto flex min-h-dvh max-w-md flex-col overflow-x-clip pt-safe-top"
     >
       {isSkeleton ? <PageSkeleton pathname={pathname} /> : <Outlet />}
       {activeTabIndex !== NO_ACTIVE_TAB && <BottomNavbar activeTabIndex={activeTabIndex} />}
