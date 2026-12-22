@@ -1,0 +1,26 @@
+services:
+  dinner-planner:
+    image: ${RELEASE_IMAGE:?}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      R2_ENDPOINT: ${R2_ENDPOINT:?}
+      R2_BUCKET: ${R2_BUCKET:?}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:?}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:?}
+    volumes:
+      - ./data:/data
+    networks:
+      - default
+      - tunnel
+
+networks:
+  tunnel:
+    external: true
