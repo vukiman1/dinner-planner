@@ -1,0 +1,65 @@
+import { createBrowserRouter } from 'react-router-dom'
+import { fetchDishes } from '@/api/dish.api'
+import { LoadingScreen } from '@/components/layout/LoadingScreen'
+import { RootLayout } from '@/components/layout/RootLayout'
+import { TabLayout } from '@/components/layout/TabLayout'
+import { ROUTE_PATHS } from '@/config/route-paths'
+import { loadDish } from '@/loaders/dish.loader'
+import { loadMealDishes } from '@/loaders/meal.loader'
+import { DishPage } from '@/pages/DishPage'
+import { ErrorPage } from '@/pages/ErrorPage'
+import { IngredientsPage } from '@/pages/IngredientsPage'
+import { LibraryPage } from '@/pages/LibraryPage'
+import { MealPage } from '@/pages/MealPage'
+import { NewDishPage } from '@/pages/NewDishPage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
+import { TodayPage } from '@/pages/TodayPage'
+import { WeekPage } from '@/pages/WeekPage'
+
+export const router = createBrowserRouter([
+  {
+    element: <RootLayout />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <LoadingScreen />,
+    children: [
+      {
+        element: <TabLayout />,
+        children: [
+          {
+            path: ROUTE_PATHS.today,
+            element: <TodayPage />,
+            loader: fetchDishes,
+            errorElement: <ErrorPage />,
+          },
+          {
+            path: ROUTE_PATHS.meal,
+            element: <MealPage />,
+            loader: loadMealDishes,
+            errorElement: <ErrorPage />,
+          },
+          { path: ROUTE_PATHS.ingredients, element: <IngredientsPage /> },
+          { path: ROUTE_PATHS.week, element: <WeekPage /> },
+          {
+            path: ROUTE_PATHS.library,
+            element: <LibraryPage />,
+            loader: fetchDishes,
+            errorElement: <ErrorPage />,
+          },
+        ],
+      },
+      {
+        path: ROUTE_PATHS.newDish,
+        element: <NewDishPage />,
+        loader: fetchDishes,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: ROUTE_PATHS.dish,
+        element: <DishPage />,
+        loader: loadDish,
+        errorElement: <ErrorPage />,
+      },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])

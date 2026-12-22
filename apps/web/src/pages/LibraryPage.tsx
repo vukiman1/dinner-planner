@@ -1,0 +1,61 @@
+import { BookOpenIcon, MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
+import { useState } from 'react'
+import type { ReactElement } from 'react'
+import { useLoaderData } from 'react-router-dom'
+import type { fetchDishes } from '@/api/dish.api'
+import { DishCard } from '@/components/dish/DishCard'
+import { DishFilterBar } from '@/components/dish/DishFilterBar'
+import { Page } from '@/components/layout/Page'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { ICON_SIZES } from '@/config/icon-sizes'
+import { ROUTE_PATHS } from '@/config/route-paths'
+import { EMPTY_DISH_FILTER, filterDishes } from '@/lib/filter-dishes'
+import type { DishFilter } from '@/lib/filter-dishes'
+
+export function LibraryPage(): ReactElement {
+  const dishes = useLoaderData<typeof fetchDishes>()
+  const [filter, setFilter] = useState<DishFilter>(EMPTY_DISH_FILTER)
+  const matchingDishes = filterDishes(dishes, filter)
+
+  const addDishLink = (
+    <ButtonLink to={ROUTE_PATHS.newDish}>
+      <PlusIcon aria-hidden size={ICON_SIZES.medium} />
+      Thêm món
+    </ButtonLink>
+  )
+
+  if (dishes.length === 0) {
+    return (
+      <Page title="Thư viện món">
+        <EmptyState
+          icon={BookOpenIcon}
+          title="Chưa có món nào"
+          description="Bắt đầu với những món bạn hay nấu nhất."
+          action={addDishLink}
+        />
+      </Page>
+    )
+  }
+
+  return (
+    <Page title="Thư viện món" action={addDishLink}>
+      <DishFilterBar filter={filter} onChange={setFilter} />
+      {matchingDishes.length === 0 ? (
+        <EmptyState
+          icon={MagnifyingGlassIcon}
+          title="Không có món phù hợp"
+          description="Thử bỏ bớt bộ lọc hoặc tìm tên khác."
+        />
+      ) : (
+        <ul className="grid grid-cols-2 gap-3">
+          {matchingDishes.map((dish) => (
+            <li key={dish.id}>
+              <DishCard dish={dish} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </Page>
+  )
+}

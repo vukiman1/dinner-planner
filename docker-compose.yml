@@ -1,0 +1,17 @@
+services:
+  dinner-planner:
+    build: .
+    image: dinner-planner
+    init: true
+    restart: unless-stopped
+    ports:
+      # The app has no login, so only this machine may reach it directly.
+      - '127.0.0.1:${HOST_PORT:-3001}:3001'
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - dinner-planner-data:/data
+
+volumes:
+  dinner-planner-data:

@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/data
+**/.env*
+**/*.log
+**/*.test.ts
+**/.DS_Store
+.git
+.superpowers

@@ -1,0 +1,41 @@
+import { join } from 'node:path'
+import { API_PATHS } from '@dinner-planner/shared/api-paths'
+import express from 'express'
+import type { Express } from 'express'
+import { openDatabase } from './database/connection'
+import { handleError } from './middleware/error-handler'
+import { rejectUnknownApiRoute } from './middleware/unknown-api-route'
+import { DishRepository } from './repositories/dish.repository'
+import { createDishRouter } from './routes/dish.route'
+import { healthRouter } from './routes/health.route'
+import { createPhotoRouter } from './routes/photo.route'
+import { createWebAppRouter } from './routes/web-app.route'
+import { DishService } from './services/dish.service'
+import { PhotoService } from './services/photo.service'
+import type { PhotoStorage } from './storage/photo-storage'
+
+const DATABASE_FILE_NAME = 'dinner-planner.db'
+
+interface AppOptions {
+  readonly dataDirectory: string
+  readonly photoStorage: PhotoStorage
+  readonly webDirectory?: string
+}
+
+export function createApp({ dataDirectory, photoStorage, webDirectory }: AppOptions): Express {
+  const database = openDatabase(join(dataDirectory, DATABASE_FILE_NAME))
+  const photoService = new PhotoService(photoStorage)
+  const dishService = new DishService(new DishRepository(database), photoService)
+
+  const app = express()
+
+  app.use(express.json())
+  app.use(API_PATHS.health, healthRouter)
+  app.use(API_PATHS.dishes, createDishRouter(dishService))
+  app.use(API_PATHS.photos, createPhotoRouter(photoService))
+  app.use(API_PATHS.root, rejectUnknownApiRoute)
+  if (webDirectory) app.use(createWebAppRouter(webDirectory))
+  app.use(handleError)
+
+  return app
+}
