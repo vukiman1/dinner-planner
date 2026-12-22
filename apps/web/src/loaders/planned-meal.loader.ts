@@ -12,7 +12,9 @@ interface PlannedMealData {
   readonly meal: PlannedMeal
 }
 
-export async function loadPlannedMeal({ params: { date } }: LoaderFunctionArgs): Promise<PlannedMealData> {
+export async function loadPlannedMeal({
+  params: { date },
+}: LoaderFunctionArgs): Promise<PlannedMealData> {
   if (!isIsoDate(date)) throw redirect(ROUTE_PATHS.week)
 
   const [dishes, [meal]] = await Promise.all([

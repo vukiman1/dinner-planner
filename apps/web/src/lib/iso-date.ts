@@ -19,7 +19,7 @@ export function parseIsoDate(isoDate: string): Date {
   return new Date(`${isoDate}T00:00`)
 }
 
-export function addDays(isoDate: string, dayCount: number): string {
+function addDays(isoDate: string, dayCount: number): string {
   const date = parseIsoDate(isoDate)
   date.setDate(date.getDate() + dayCount)
   return toIsoDate(date)
