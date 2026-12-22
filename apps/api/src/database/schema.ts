@@ -63,6 +63,16 @@ export const dishTags = sqliteTable(
   (table) => [primaryKey({ columns: [table.dishId, table.tag] })],
 )
 
+export const plannedMealDishes = sqliteTable(
+  'planned_meal_dishes',
+  {
+    date: text('date').notNull(),
+    position: integer('position').notNull(),
+    dishId: dishIdColumn(),
+  },
+  (table) => [primaryKey({ columns: [table.date, table.position] })],
+)
+
 export const dishesRelations = relations(dishes, ({ many }) => ({
   ingredients: many(dishIngredients),
   steps: many(dishSteps),
