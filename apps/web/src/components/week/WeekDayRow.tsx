@@ -1,5 +1,5 @@
 import type { Dish } from '@dinner-planner/shared/dish'
-import { PencilSimpleIcon } from '@phosphor-icons/react'
+import { PencilSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import clsx from 'clsx'
 import type { ReactElement } from 'react'
 import { generatePath, Link } from 'react-router-dom'
@@ -16,10 +16,18 @@ interface WeekDayRowProps {
   readonly isToday: boolean
   readonly dishes: readonly Dish[]
   readonly onEdit: () => void
+  readonly onClear: () => void
 }
 
-export function WeekDayRow({ date, isToday, dishes, onEdit }: WeekDayRowProps): ReactElement {
+export function WeekDayRow({
+  date,
+  isToday,
+  dishes,
+  onEdit,
+  onClear,
+}: WeekDayRowProps): ReactElement {
   const rowClassName = clsx('week-row', isToday && 'border-brand!')
+  const weekday = formatWeekday(parseIsoDate(date))
   const label = <WeekDayLabel date={parseIsoDate(date)} isToday={isToday} />
 
   if (dishes.length === 0) {
@@ -45,11 +53,10 @@ export function WeekDayRow({ date, isToday, dishes, onEdit }: WeekDayRowProps): 
           {joinDishNames(dishes)}
         </span>
       </Link>
-      <IconButton
-        icon={PencilSimpleIcon}
-        label={`Sửa bữa ${formatWeekday(parseIsoDate(date))}`}
-        onClick={onEdit}
-      />
+      <div className="flex shrink-0">
+        <IconButton icon={PencilSimpleIcon} label={`Sửa bữa ${weekday}`} onClick={onEdit} />
+        <IconButton icon={TrashIcon} label={`Xóa bữa ${weekday}`} onClick={onClear} />
+      </div>
     </div>
   )
 }

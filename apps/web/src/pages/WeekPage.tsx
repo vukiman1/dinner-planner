@@ -11,7 +11,8 @@ import { useMealPlanChange } from '@/hooks/useMealPlanChange'
 import { useSheet } from '@/hooks/useSheet'
 import { useToday } from '@/hooks/useToday'
 import { findDishesByIds } from '@/lib/find-dishes-by-ids'
-import { toIsoDate } from '@/lib/iso-date'
+import { formatWeekday } from '@/lib/format-date'
+import { parseIsoDate, toIsoDate } from '@/lib/iso-date'
 import { planEmptyDays } from '@/lib/plan-empty-days'
 import { WEEK_PARAM } from '@/loaders/week.loader'
 import type { loadWeek } from '@/loaders/week.loader'
@@ -35,6 +36,14 @@ export function WeekPage(): ReactElement {
     void saveChanges([change])
   }
 
+  async function clearMeal(plannedMeal: MealPlanChange): Promise<void> {
+    const isCleared = await saveChanges([{ date: plannedMeal.date, dishIds: [] }])
+    if (!isCleared) return
+    toast(`Đã xóa bữa ${formatWeekday(parseIsoDate(plannedMeal.date))}`, {
+      action: { label: 'Hoàn tác', onClick: () => void saveChanges([plannedMeal]) },
+    })
+  }
+
   function fillEmptyDays(): void {
     const seed = crypto.randomUUID()
     const changes = planEmptyDays({ emptyDates, plannedMeals, dishes, seed })
@@ -48,16 +57,17 @@ export function WeekPage(): ReactElement {
   return (
     <Page title={PAGE_TITLES.week}>
       <WeekNavigator weekDates={weekDates} onChange={showWeek} />
-      <ul className="flex flex-col gap-2">
+      <ul className="reveal-list flex flex-col gap-2">
         {weekDates.map((date) => {
           const dishIds = dishIdsByDate.get(date) ?? []
           return (
-            <li key={date}>
+            <li key={`${date}:${dishIds.length > 0}`}>
               <WeekDayRow
                 date={date}
                 isToday={date === today}
                 dishes={findDishesByIds(dishes, dishIds)}
                 onEdit={() => sheet.open({ date, dishIds })}
+                onClear={() => void clearMeal({ date, dishIds })}
               />
             </li>
           )
@@ -70,7 +80,7 @@ export function WeekPage(): ReactElement {
           onClick={fillEmptyDays}
           className="button-primary mt-5 w-full"
         >
-          Gợi ý cho ngày trống
+          {isSaving ? 'Đang lưu...' : 'Gợi ý cho ngày trống'}
         </button>
       )}
       <MealPlanSheet sheet={sheet} dishes={dishes} onSave={saveMeal} />
