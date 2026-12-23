@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import type { ReactElement } from 'react'
 import { generatePath, useLoaderData } from 'react-router-dom'
 import { Page } from '@/components/layout/Page'
-import { IngredientShortcut } from '@/components/meal/IngredientShortcut'
+import { MealIdeaShortcut } from '@/components/meal/MealIdeaShortcut'
 import { MealCard } from '@/components/meal/MealCard'
 import { MealList } from '@/components/meal/MealList'
 import { MealSearch } from '@/components/meal/MealSearch'
@@ -99,7 +99,7 @@ export function TodayPage(): ReactElement {
           )}
         </div>
       )}
-      <IngredientShortcut />
+      <MealIdeaShortcut />
     </Page>
   )
 }

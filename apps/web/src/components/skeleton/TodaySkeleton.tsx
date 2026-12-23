@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Page } from '@/components/layout/Page'
-import { IngredientShortcut } from '@/components/meal/IngredientShortcut'
+import { MealIdeaShortcut } from '@/components/meal/MealIdeaShortcut'
 import { MealCardSkeleton } from '@/components/meal/MealCardSkeleton'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { SkeletonList } from '@/components/ui/SkeletonList'
@@ -22,7 +22,7 @@ export function TodaySkeleton(): ReactElement {
       <SkeletonList count={MEAL_COUNT} className="flex flex-col gap-3">
         <MealCardSkeleton />
       </SkeletonList>
-      <IngredientShortcut />
+      <MealIdeaShortcut />
     </Page>
   )
 }
