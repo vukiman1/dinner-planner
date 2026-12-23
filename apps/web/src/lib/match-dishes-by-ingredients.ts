@@ -1,16 +1,10 @@
 import type { Dish } from '@dinner-planner/shared/dish'
-import { PANTRY_STAPLES } from '@/config/pantry-staples'
 import { normalizeIngredientName } from '@/lib/normalize-ingredient-name'
-
-const STAPLE_KEYS: ReadonlySet<string> = new Set(PANTRY_STAPLES.map(normalizeIngredientName))
+import { isPantryStaple } from '@/lib/pantry'
 
 export interface DishMatch {
   readonly dish: Dish
   readonly missingNames: readonly string[]
-}
-
-export function isPantryStaple(name: string): boolean {
-  return STAPLE_KEYS.has(normalizeIngredientName(name))
 }
 
 export function matchDishesByIngredients(

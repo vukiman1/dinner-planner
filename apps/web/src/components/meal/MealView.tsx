@@ -1,11 +1,10 @@
 import type { Dish } from '@dinner-planner/shared/dish'
 import type { ReactElement } from 'react'
 import { DishRow } from '@/components/dish/DishRow'
-import { IngredientList } from '@/components/dish/IngredientList'
+import { IngredientSections } from '@/components/dish/IngredientSections'
 import { Page } from '@/components/layout/Page'
 import { DishSwapSheet } from '@/components/meal/DishSwapSheet'
 import { SwapButton } from '@/components/meal/SwapButton'
-import { Section } from '@/components/ui/Section'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { useDishSwap } from '@/hooks/useDishSwap'
 import { findDishesByIds } from '@/lib/find-dishes-by-ids'
@@ -39,7 +38,7 @@ export function MealView({
   return (
     <Page title={PAGE_TITLES.meal} eyebrow={eyebrow} backFallbackPath={backFallbackPath}>
       <div className="flex flex-col gap-3">
-        <ul className="flex flex-col gap-3">
+        <ul className="reveal-list flex flex-col gap-3">
           {dishes.map((dish) => (
             <li key={dish.id}>
               <DishRow
@@ -49,11 +48,7 @@ export function MealView({
             </li>
           ))}
         </ul>
-        {ingredients.length > 0 && (
-          <Section title="Nguyên liệu cần có">
-            <IngredientList ingredients={ingredients} />
-          </Section>
-        )}
+        <IngredientSections ingredients={ingredients} />
       </div>
       <DishSwapSheet sheet={sheet} onPick={finishSwap} />
     </Page>

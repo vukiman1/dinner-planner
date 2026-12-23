@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { useLoaderData } from 'react-router-dom'
-import type { fetchDishes } from '@/api/dish.api'
+import type { getRecentDishes } from '@/api/dish.api'
 import { DishMatchList } from '@/components/ingredient/DishMatchList'
 import { IngredientPicker } from '@/components/ingredient/IngredientPicker'
 import { NoDishMatch } from '@/components/ingredient/NoDishMatch'
@@ -8,10 +8,11 @@ import { Page } from '@/components/layout/Page'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { useChosenIngredients } from '@/hooks/useChosenIngredients'
 import { collectIngredientNames } from '@/lib/collect-ingredient-names'
-import { isPantryStaple, matchDishesByIngredients } from '@/lib/match-dishes-by-ingredients'
+import { matchDishesByIngredients } from '@/lib/match-dishes-by-ingredients'
+import { isPantryStaple } from '@/lib/pantry'
 
 export function IngredientsPage(): ReactElement {
-  const dishes = useLoaderData<typeof fetchDishes>()
+  const dishes = useLoaderData<typeof getRecentDishes>()
   const { chosenNames, toggleIngredient } = useChosenIngredients()
 
   const knownNames = collectIngredientNames(dishes).filter((name) => !isPantryStaple(name))

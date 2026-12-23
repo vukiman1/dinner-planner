@@ -1,9 +1,11 @@
-export const PANTRY_STAPLES: readonly string[] = [
+export const SEASONINGS: readonly string[] = [
   'Nước',
   'Muối',
   'Đường',
   'Tiêu',
+  'Bột canh',
   'Bột ngọt',
+  'Mì chính',
   'Bột năng',
   'Bột nghệ',
   'Hạt nêm',
@@ -14,10 +16,8 @@ export const PANTRY_STAPLES: readonly string[] = [
   'Dầu hào',
   'Dầu mè',
   'Giấm',
-  'Tỏi',
-  'Gừng',
-  'Ớt',
-  'Hành',
-  'Hành lá',
-  'Hành tím',
 ]
+
+const FRESH_AROMATICS: readonly string[] = ['Tỏi', 'Gừng', 'Ớt', 'Hành', 'Hành lá', 'Hành tím']
+
+export const PANTRY_STAPLES: readonly string[] = [...SEASONINGS, ...FRESH_AROMATICS]

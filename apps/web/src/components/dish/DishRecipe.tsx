@@ -1,7 +1,7 @@
 import type { Dish } from '@dinner-planner/shared/dish'
 import { useState } from 'react'
 import type { ReactElement } from 'react'
-import { IngredientList } from '@/components/dish/IngredientList'
+import { IngredientSections } from '@/components/dish/IngredientSections'
 import { StepList } from '@/components/dish/StepList'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 
@@ -41,7 +41,7 @@ function renderIngredients({ ingredients }: Dish): ReactElement {
   if (ingredients.length === 0) {
     return <p className="text-ink-soft">Món này chưa ghi nguyên liệu.</p>
   }
-  return <IngredientList ingredients={ingredients} />
+  return <IngredientSections ingredients={ingredients} />
 }
 
 function renderSteps({ steps }: Dish): ReactElement {

@@ -4,6 +4,7 @@ import { IngredientListSkeleton } from '@/components/dish/IngredientListSkeleton
 import { Page } from '@/components/layout/Page'
 import { Section } from '@/components/ui/Section'
 import { SkeletonList } from '@/components/ui/SkeletonList'
+import { INGREDIENT_SECTION_TITLES } from '@/config/ingredient-section-titles'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
 import { formatLongDate } from '@/lib/format-date'
@@ -25,7 +26,7 @@ export function MealSkeleton({ date }: MealSkeletonProps): ReactElement {
         <SkeletonList count={DISH_COUNT} className="flex flex-col gap-3">
           <DishRowSkeleton />
         </SkeletonList>
-        <Section title="Nguyên liệu cần có">
+        <Section title={INGREDIENT_SECTION_TITLES.toBuy}>
           <IngredientListSkeleton />
         </Section>
       </div>
