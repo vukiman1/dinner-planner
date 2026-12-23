@@ -5,7 +5,7 @@ import type { Meal } from '@/lib/suggest-meals'
 
 const TOP_MEAL_COUNT = 3
 
-interface TodayMeals {
+export interface TodayMeals {
   readonly plannedDishes: readonly Dish[]
   readonly topMeals: readonly Meal[]
   readonly moreMeals: readonly Meal[]

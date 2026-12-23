@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './animations.css';
 
 @theme {
   --color-canvas: #e9ebef;
@@ -22,43 +23,7 @@
 
   --shadow-glass: inset 0 1px 1.5px rgb(255 255 255 / 0.85), 0 5px 15px rgb(38 48 56 / 0.1);
 
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-navigation: 500ms;
   --duration-sheet: 400ms;
-
-  --animate-tab-pop: tab-pop 380ms ease-out;
-
-  --animate-page-slide-in: page-slide-in var(--duration-navigation) var(--ease-smooth);
-
-  --animate-fade-in: fade-in 400ms ease-out;
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes page-slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(var(--page-slide-offset));
-    }
-  }
-
-  @keyframes tab-pop {
-    0% {
-      transform: scale(0.8);
-    }
-    45% {
-      transform: scale(1.18) rotate(-6deg);
-    }
-    75% {
-      transform: scale(0.96) rotate(2deg);
-    }
-    100% {
-      transform: none;
-    }
-  }
 }
 
 html:has(dialog[open]) {
@@ -152,7 +117,7 @@ body {
 }
 
 @utility chip {
-  @apply inline-flex min-h-10 shrink-0 items-center rounded-full border border-white/85 bg-glass px-4 text-sm font-semibold;
+  @apply pressable-button inline-flex min-h-10 shrink-0 items-center rounded-full border border-white/85 bg-glass px-4 text-sm font-semibold;
 }
 
 @utility chip-selected {
@@ -160,31 +125,11 @@ body {
 }
 
 @utility button-primary {
-  @apply inline-flex min-h-13.5 items-center justify-center gap-2 rounded-3xl bg-brand px-6 font-semibold text-white disabled:opacity-60;
+  @apply pressable-button inline-flex min-h-13.5 items-center justify-center gap-2 rounded-3xl bg-brand px-6 font-semibold text-white disabled:opacity-60;
 }
 
 @utility button-primary-compact {
-  @apply relative inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white after:absolute after:-inset-0.5;
-}
-
-@utility page-slide-in {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-navigation-direction] & {
-      animation: var(--animate-page-slide-in);
-    }
-  }
-
-  [data-navigation-direction='forward'] & {
-    --page-slide-offset: 3rem;
-  }
-
-  [data-navigation-direction='back'] & {
-    --page-slide-offset: -3rem;
-  }
-}
-
-@utility pressable {
-  @apply transition-transform active:scale-98 motion-reduce:transition-none;
+  @apply pressable-button relative inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white after:absolute after:-inset-0.5;
 }
 
 @utility scrollbar-none {

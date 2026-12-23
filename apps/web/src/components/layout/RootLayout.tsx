@@ -9,10 +9,9 @@ import { findActiveTabIndex, NO_ACTIVE_TAB } from '@/lib/find-active-tab-index'
 export function RootLayout(): ReactElement {
   const location = useLocation()
   const slowPathname = useSlowNavigationPathname()
-  const isSkeleton = slowPathname !== undefined
   const pathname = slowPathname ?? location.pathname
 
-  const direction = useNavigationDirection({ pathname, isSkeleton })
+  const direction = useNavigationDirection(pathname)
   const activeTabIndex = findActiveTabIndex(pathname)
 
   return (
@@ -20,7 +19,10 @@ export function RootLayout(): ReactElement {
       data-navigation-direction={direction}
       className="mx-auto flex min-h-dvh max-w-md flex-col overflow-x-clip pt-safe-top"
     >
-      {isSkeleton ? <PageSkeleton pathname={pathname} /> : <Outlet />}
+      {/* Shared by the skeleton and its page, so the slide goes on when the content arrives. */}
+      <div key={pathname} className="page-slide-in flex flex-1 flex-col">
+        {slowPathname ? <PageSkeleton pathname={slowPathname} /> : <Outlet />}
+      </div>
       {activeTabIndex !== NO_ACTIVE_TAB && <BottomNavbar activeTabIndex={activeTabIndex} />}
       <ScrollRestoration />
     </div>

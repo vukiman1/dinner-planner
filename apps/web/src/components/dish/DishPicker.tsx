@@ -59,7 +59,7 @@ export function DishPicker({
                       aria-hidden
                       weight="fill"
                       size={ICON_SIZES.large}
-                      className="ml-auto shrink-0 text-brand"
+                      className="ml-auto shrink-0 text-brand motion-safe:animate-pop-in"
                     />
                   )}
                 </button>

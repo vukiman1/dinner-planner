@@ -20,7 +20,7 @@ export function GlassButton({
       aria-label={accessibleLabel}
       onClick={onClick}
       className={clsx(
-        'glass-pill relative flex shrink-0 items-center justify-center after:absolute',
+        'pressable-button glass-pill relative flex shrink-0 items-center justify-center after:absolute',
         isRound ? 'size-10 after:-inset-1' : 'h-9 gap-1.5 px-3.5 text-xs font-semibold after:-inset-1.5',
       )}
     >

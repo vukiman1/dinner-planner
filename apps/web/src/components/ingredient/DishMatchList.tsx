@@ -13,7 +13,7 @@ export function DishMatchList({ title, matches }: DishMatchListProps): ReactElem
 
   return (
     <Section title={title}>
-      <ul className="flex flex-col gap-3">
+      <ul className="reveal-list flex flex-col gap-3">
         {matches.map(({ dish, missingNames }) => (
           <li key={dish.id}>
             <DishRow dish={dish} detail={formatMissingNames(missingNames)} />

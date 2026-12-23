@@ -1,9 +1,5 @@
 import { expect, it } from 'vitest'
-import {
-  getEntryDirection,
-  getNavigationDirection,
-  NavigationDirection,
-} from '@/lib/navigation-direction'
+import { getNavigationDirection, NavigationDirection } from '@/lib/navigation-direction'
 
 it('moves forward to a tab on the right', () => {
   expect(getNavigationDirection('/', '/week')).toBe(NavigationDirection.Forward)
@@ -33,20 +29,4 @@ it('moves back from a dish to its planned meal', () => {
   expect(getNavigationDirection('/library/dish-1', '/week/2026-12-23')).toBe(
     NavigationDirection.Back,
   )
-})
-
-it('slides the skeleton of the next page in', () => {
-  const direction = getEntryDirection(
-    { pathname: '/', isSkeleton: false },
-    { pathname: '/meal', isSkeleton: true },
-  )
-  expect(direction).toBe(NavigationDirection.Forward)
-})
-
-it('does not slide again when the content replaces its skeleton', () => {
-  const direction = getEntryDirection(
-    { pathname: '/meal', isSkeleton: true },
-    { pathname: '/meal', isSkeleton: false },
-  )
-  expect(direction).toBeUndefined()
 })

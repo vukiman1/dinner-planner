@@ -9,7 +9,7 @@ interface MealListProps {
 
 export function MealList({ meals }: MealListProps): ReactElement {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="reveal-list flex flex-col gap-3">
       {meals.map(({ main, sides }) => {
         const dishes = [main, ...sides]
         return (

@@ -1,10 +1,12 @@
 import { ArrowsLeftRightIcon, CookingPotIcon } from '@phosphor-icons/react'
+import clsx from 'clsx'
 import type { ReactElement } from 'react'
-import { generatePath, useLoaderData, useSearchParams } from 'react-router-dom'
+import { generatePath, useLoaderData } from 'react-router-dom'
 import { Page } from '@/components/layout/Page'
 import { IngredientShortcut } from '@/components/meal/IngredientShortcut'
 import { MealCard } from '@/components/meal/MealCard'
 import { MealList } from '@/components/meal/MealList'
+import { MealSearch } from '@/components/meal/MealSearch'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { GlassButton } from '@/components/ui/GlassButton'
@@ -12,31 +14,36 @@ import { Section } from '@/components/ui/Section'
 import { ICON_SIZES } from '@/config/icon-sizes'
 import { PAGE_TITLES } from '@/config/page-titles'
 import { ROUTE_PATHS } from '@/config/route-paths'
+import { useMealShuffle } from '@/hooks/useMealShuffle'
 import { useReloadOnNewDay } from '@/hooks/useReloadOnNewDay'
 import { arrangeTodayMeals } from '@/lib/arrange-today-meals'
+import type { TodayMeals } from '@/lib/arrange-today-meals'
 import { formatLongDate } from '@/lib/format-date'
 import { parseIsoDate } from '@/lib/iso-date'
+import { preloadPhotos } from '@/lib/preload-photos'
 import type { loadToday } from '@/loaders/today.loader'
 
-const SHUFFLE_PARAM = 'shuffle'
+const PRELOADED_MEAL_COUNT = 5
 
 export function TodayPage(): ReactElement {
   const { date, dishes, plannedDishIds } = useLoaderData<typeof loadToday>()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const { shuffleCount, isSearching, hasNewMeals, startSearch } = useMealShuffle()
   useReloadOnNewDay(date)
 
-  const shuffleCount = Number(searchParams.get(SHUFFLE_PARAM)) || 0
-  const { plannedDishes, topMeals, moreMeals } = arrangeTodayMeals(
-    dishes,
-    plannedDishIds,
-    `${date}:${shuffleCount}`,
-  )
+  const { plannedDishes, topMeals, moreMeals } = arrangeMeals(shuffleCount)
   const hasPlannedMeal = plannedDishes.length > 0
   const hasSuggestions = topMeals.length + moreMeals.length > 0
   const longDate = formatLongDate(parseIsoDate(date))
 
-  function shuffleMeals(): void {
-    setSearchParams({ [SHUFFLE_PARAM]: String(shuffleCount + 1) }, { replace: true })
+  function arrangeMeals(count: number): TodayMeals {
+    return arrangeTodayMeals(dishes, plannedDishIds, `${date}:${count}`)
+  }
+
+  function findNewMeals(): void {
+    const nextMeals = arrangeMeals(shuffleCount + 1)
+    const firstMeals = [...nextMeals.topMeals, ...nextMeals.moreMeals].slice(0, PRELOADED_MEAL_COUNT)
+    preloadPhotos(firstMeals.map(({ main }) => main))
+    startSearch()
   }
 
   if (!hasPlannedMeal && !hasSuggestions) {
@@ -53,9 +60,13 @@ export function TodayPage(): ReactElement {
   }
 
   const shuffleButton = hasSuggestions && (
-    <GlassButton onClick={shuffleMeals}>
+    <GlassButton onClick={findNewMeals}>
       Gợi ý khác
-      <ArrowsLeftRightIcon aria-hidden size={ICON_SIZES.small} />
+      <ArrowsLeftRightIcon
+        aria-hidden
+        size={ICON_SIZES.small}
+        className={clsx(isSearching && 'motion-safe:animate-spin')}
+      />
     </GlassButton>
   )
 
@@ -68,19 +79,26 @@ export function TodayPage(): ReactElement {
           </Section>
         </div>
       )}
-      <div key={shuffleCount} className="flex flex-col gap-3 motion-safe:animate-fade-in">
-        {topMeals.length > 0 && (
-          <section>
-            <h2 className="sr-only">Gợi ý hôm nay</h2>
-            <MealList meals={topMeals} />
-          </section>
-        )}
-        {moreMeals.length > 0 && (
-          <Section title="Thêm gợi ý cho bạn">
-            <MealList meals={moreMeals} />
-          </Section>
-        )}
-      </div>
+      {isSearching ? (
+        <MealSearch />
+      ) : (
+        <div
+          key={shuffleCount}
+          className={clsx('flex flex-col gap-3', hasNewMeals && 'magic-reveal')}
+        >
+          {topMeals.length > 0 && (
+            <section>
+              <h2 className="sr-only">Gợi ý hôm nay</h2>
+              <MealList meals={topMeals} />
+            </section>
+          )}
+          {moreMeals.length > 0 && (
+            <Section title="Thêm gợi ý cho bạn">
+              <MealList meals={moreMeals} />
+            </Section>
+          )}
+        </div>
+      )}
       <IngredientShortcut />
     </Page>
   )

@@ -13,7 +13,7 @@ export function ChosenIngredientChip({ name, onRemove }: ChosenIngredientChipPro
       type="button"
       aria-label={`Bỏ ${name}`}
       onClick={onRemove}
-      className="flex min-h-10 items-center gap-1.5 rounded-full border border-white/80 bg-glass-active pr-2.5 pl-3.5 text-sm font-semibold text-brand"
+      className="pressable-button flex min-h-10 items-center gap-1.5 rounded-full border border-white/80 bg-glass-active pr-2.5 pl-3.5 text-sm font-semibold text-brand motion-safe:animate-pop-in"
     >
       {name}
       <XIcon aria-hidden size={ICON_SIZES.small} />

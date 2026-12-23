@@ -21,7 +21,7 @@ export function IconButton({
       aria-label={label}
       onClick={onClick}
       disabled={isDisabled}
-      className="flex size-11 shrink-0 items-center justify-center text-ink-soft disabled:opacity-30"
+      className="pressable-button flex size-11 shrink-0 items-center justify-center text-ink-soft disabled:opacity-30"
     >
       <Icon aria-hidden size={ICON_SIZES.medium} />
     </button>

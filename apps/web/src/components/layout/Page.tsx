@@ -11,7 +11,7 @@ interface PageProps {
 
 export function Page({ title, eyebrow, action, backFallbackPath, children }: PageProps): ReactElement {
   return (
-    <main className="page-slide-in flex flex-1 flex-col px-5 pt-6 pb-8">
+    <main className="flex flex-1 flex-col px-5 pt-6 pb-8">
       <header className="mb-3">
         {eyebrow && <p className="mb-2 text-sm">{eyebrow}</p>}
         <div className="flex min-h-11 items-center justify-between gap-4">

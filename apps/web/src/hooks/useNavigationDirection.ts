@@ -1,20 +1,17 @@
 import { useState } from 'react'
-import { getEntryDirection } from '@/lib/navigation-direction'
-import type { DisplayedPage, NavigationDirection } from '@/lib/navigation-direction'
+import { getNavigationDirection } from '@/lib/navigation-direction'
+import type { NavigationDirection } from '@/lib/navigation-direction'
 
 interface PageEntry {
-  readonly page: DisplayedPage
+  readonly pathname: string
   readonly direction?: NavigationDirection
 }
 
-export function useNavigationDirection(page: DisplayedPage): NavigationDirection | undefined {
-  const [lastEntry, setLastEntry] = useState<PageEntry>({ page })
+export function useNavigationDirection(pathname: string): NavigationDirection | undefined {
+  const [lastEntry, setLastEntry] = useState<PageEntry>({ pathname })
 
-  if (
-    page.pathname !== lastEntry.page.pathname ||
-    page.isSkeleton !== lastEntry.page.isSkeleton
-  ) {
-    setLastEntry({ page, direction: getEntryDirection(lastEntry.page, page) })
+  if (pathname !== lastEntry.pathname) {
+    setLastEntry({ pathname, direction: getNavigationDirection(lastEntry.pathname, pathname) })
   }
 
   return lastEntry.direction

@@ -41,7 +41,7 @@ export function SegmentedControl<Value extends string>({
               aria-pressed={isSelected}
               onClick={() => onChange(option.value)}
               className={clsx(
-                'relative h-9 flex-1 rounded-full text-[0.9375rem] transition-colors duration-300 after:absolute after:-inset-y-1 after:inset-x-0',
+                'relative h-9 flex-1 rounded-full text-[0.9375rem] transition-[color,scale] duration-300 active:scale-95 motion-reduce:transition-none after:absolute after:-inset-y-1 after:inset-x-0',
                 isSelected ? 'font-semibold text-white' : 'font-medium',
               )}
             >

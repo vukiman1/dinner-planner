@@ -36,7 +36,7 @@ export function PhotoField({ onChange }: PhotoFieldProps): ReactElement {
   return (
     <div>
       <label className={clsx(
-          'relative flex cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-3xl text-sm font-semibold text-brand has-focus-visible:outline-2 has-focus-visible:outline-brand',
+          'pressable relative flex cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-3xl text-sm font-semibold text-brand has-focus-visible:outline-2 has-focus-visible:outline-brand',
           previewUrl ? 'aspect-video' : 'h-23 border-[1.5px] border-dashed border-brand/50 bg-glass',
         )}>
         {previewUrl ? (

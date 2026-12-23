@@ -32,11 +32,13 @@ export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
   }
 
   return (
-    <span className={clsx('block size-full', isLoading && 'bg-ink/8 motion-safe:animate-pulse')}>
+    <span className={clsx('block size-full', isLoading && 'bg-ink/8')}>
       <img
         ref={showCachedPhoto}
         src={dish.photoUrl}
         alt={dish.name}
+        loading="lazy"
+        decoding="async"
         onLoad={() => setStatus(PhotoStatus.Loaded)}
         onError={() => setStatus(PhotoStatus.Failed)}
         className={clsx(

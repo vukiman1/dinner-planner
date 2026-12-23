@@ -7,9 +7,13 @@ interface PhotoPageProps {
   readonly children: ReactNode
 }
 
-export function PhotoPage({ photo, backFallbackPath, children }: PhotoPageProps): ReactElement {
+export function PhotoPage({
+  photo,
+  backFallbackPath,
+  children,
+}: PhotoPageProps): ReactElement {
   return (
-    <main className="page-slide-in flex flex-1 flex-col">
+    <main className="flex flex-1 flex-col">
       <div className="sticky top-below-status-bar z-10 h-0 px-5">
         <BackButton fallbackPath={backFallbackPath} />
       </div>
