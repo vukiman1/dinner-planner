@@ -1,7 +1,7 @@
 import { API_PATHS } from '@dinner-planner/shared/api-paths'
 import { dishSchema } from '@dinner-planner/shared/dish'
 import type { Dish, NewDish } from '@dinner-planner/shared/dish'
-import { getJson, requestJson } from '@/api/http-client'
+import { getJson, requestJson, sendDelete } from '@/api/http-client'
 import { rememberRequest } from '@/lib/remember-request'
 
 const PHOTO_FILE_NAME = 'photo.jpg'
@@ -27,4 +27,9 @@ export async function createDish(newDish: NewDish, photo: Blob | null): Promise<
   const dish = await requestJson(API_PATHS.dishes, dishSchema, { method: 'POST', body })
   rememberedDishes.forget()
   return dish
+}
+
+export async function deleteDish(id: string): Promise<void> {
+  await sendDelete(`${API_PATHS.dishes}/${encodeURIComponent(id)}`)
+  rememberedDishes.forget()
 }

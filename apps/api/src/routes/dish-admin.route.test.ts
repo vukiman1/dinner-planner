@@ -75,16 +75,14 @@ it('replaces the photo of a dish and removes the old one', async () => {
 
 it('deletes a dish with its photo and takes it off the plan', async () => {
   const dataDirectory = createTemporaryDirectory()
-  const app = createTestApp({ dataDirectory, adminToken: ADMIN_TOKEN })
+  const app = createTestApp({ dataDirectory })
   const { id } = await createSoup(app)
   await request(app)
     .put('/api/planned-meals')
     .send([{ date: MEAL_DATE, dishIds: [id] }])
     .expect(204)
 
-  const deleted = await request(app)
-    .delete(`/api/dishes/${id}`)
-    .set('Authorization', AUTHORIZATION)
+  const deleted = await request(app).delete(`/api/dishes/${id}`)
   const dishes = await request(app).get('/api/dishes')
   const plan = await request(app).get(`/api/planned-meals?from=${MEAL_DATE}&to=${MEAL_DATE}`)
 
@@ -98,7 +96,7 @@ it.each([
   ['no token is sent', ADMIN_TOKEN, ''],
   ['the token is wrong', ADMIN_TOKEN, 'Bearer wrong'],
   ['the server has no token', null, 'Bearer null'],
-])('refuses to change or delete a dish when %s', async (_case, adminToken, authorization) => {
+])('refuses to change a dish when %s', async (_case, adminToken, authorization) => {
   const app = createTestApp({ adminToken })
   const { id } = await createSoup(app)
 
@@ -106,13 +104,9 @@ it.each([
     .put(`/api/dishes/${id}`)
     .set('Authorization', authorization)
     .field('dish', JSON.stringify(PORK_SQUASH_SOUP))
-  const deleted = await request(app)
-    .delete(`/api/dishes/${id}`)
-    .set('Authorization', authorization)
   const fetched = await request(app).get(`/api/dishes/${id}`)
 
   expect(updated.status).toBe(401)
-  expect(deleted.status).toBe(401)
   expect(fetched.body.name).toBe(SQUASH_SOUP.name)
 })
 
@@ -123,7 +117,7 @@ it('reports a missing dish when changing or deleting it', async () => {
     .put(UNKNOWN_DISH_PATH)
     .set('Authorization', AUTHORIZATION)
     .field('dish', JSON.stringify(SQUASH_SOUP))
-  const deleted = await request(app).delete(UNKNOWN_DISH_PATH).set('Authorization', AUTHORIZATION)
+  const deleted = await request(app).delete(UNKNOWN_DISH_PATH)
 
   expect(updated.status).toBe(404)
   expect(deleted.status).toBe(404)

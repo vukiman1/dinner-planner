@@ -52,7 +52,6 @@ export function createDishRouter(
 
   router.delete(
     '/:dishId',
-    requireAdmin,
     async (request: Request<DishParams>, response: Response): Promise<void> => {
       await dishService.deleteDish(request.params.dishId)
       response.sendStatus(HttpStatus.NoContent)

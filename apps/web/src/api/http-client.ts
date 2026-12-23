@@ -47,3 +47,7 @@ export async function putJson(path: string, body: unknown): Promise<void> {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
 }
+
+export async function sendDelete(path: string): Promise<void> {
+  await send(path, { method: 'DELETE', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+}

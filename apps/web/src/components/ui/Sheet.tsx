@@ -1,4 +1,5 @@
 import { XIcon } from '@phosphor-icons/react'
+import clsx from 'clsx'
 import { useEffect, useId, useRef } from 'react'
 import type { MouseEvent, ReactElement, ReactNode } from 'react'
 import { GlassButton } from '@/components/ui/GlassButton'
@@ -8,11 +9,18 @@ import { useDragToClose } from '@/hooks/useDragToClose'
 interface SheetProps {
   readonly isOpen: boolean
   readonly title: string
+  readonly isCompact?: boolean
   readonly onClose: () => void
   readonly children: ReactNode
 }
 
-export function Sheet({ isOpen, title, onClose, children }: SheetProps): ReactElement {
+export function Sheet({
+  isOpen,
+  title,
+  isCompact = false,
+  onClose,
+  children,
+}: SheetProps): ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const dragHandlers = useDragToClose(dialogRef, onClose)
@@ -33,7 +41,10 @@ export function Sheet({ isOpen, title, onClose, children }: SheetProps): ReactEl
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={closeFromBackdrop}
-      className="sheet mx-auto mt-auto mb-0 h-[86dvh] max-h-none w-full max-w-md overflow-hidden rounded-t-4xl text-ink page-background"
+      className={clsx(
+        'sheet mx-auto mt-auto mb-0 max-h-none w-full max-w-md overflow-hidden rounded-t-4xl text-ink page-background',
+        !isCompact && 'h-[86dvh]',
+      )}
     >
       <div className="flex h-full flex-col gap-3 px-5">
         <header {...dragHandlers} className="-mx-5 shrink-0 touch-none px-5 pt-2.5">

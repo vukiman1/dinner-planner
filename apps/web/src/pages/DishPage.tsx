@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { useLoaderData } from 'react-router-dom'
+import { DeleteDishButton } from '@/components/dish/DeleteDishButton'
 import { DishFacts } from '@/components/dish/DishFacts'
 import { DishPhoto } from '@/components/dish/DishPhoto'
 import { DishRecipe } from '@/components/dish/DishRecipe'
@@ -11,7 +12,11 @@ export function DishPage(): ReactElement {
   const dish = useLoaderData<typeof loadDish>()
 
   return (
-    <PhotoPage photo={<DishPhoto dish={dish} />} backFallbackPath={ROUTE_PATHS.library}>
+    <PhotoPage
+      photo={<DishPhoto dish={dish} />}
+      backFallbackPath={ROUTE_PATHS.library}
+      action={<DeleteDishButton dish={dish} />}
+    >
       <header>
         <h1 className="text-[1.625rem] leading-tight font-bold wrap-break-word">{dish.name}</h1>
         <DishFacts dish={dish} />

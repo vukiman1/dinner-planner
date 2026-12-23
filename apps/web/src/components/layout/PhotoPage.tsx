@@ -4,18 +4,21 @@ import { BackButton } from '@/components/layout/BackButton'
 interface PhotoPageProps {
   readonly photo: ReactNode
   readonly backFallbackPath: string
+  readonly action?: ReactNode
   readonly children: ReactNode
 }
 
 export function PhotoPage({
   photo,
   backFallbackPath,
+  action,
   children,
 }: PhotoPageProps): ReactElement {
   return (
     <main className="flex flex-1 flex-col">
-      <div className="sticky top-below-status-bar z-10 h-0 px-5">
+      <div className="sticky top-below-status-bar z-10 flex h-0 items-start justify-between px-5">
         <BackButton fallbackPath={backFallbackPath} />
+        {action}
       </div>
       <div className="relative -mt-safe-top h-80 shrink-0">
         {photo}
