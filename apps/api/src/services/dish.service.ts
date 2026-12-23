@@ -23,9 +23,7 @@ export class DishService {
   }
 
   getDish(id: string): Dish {
-    const dish = this.dishRepository.findById(id)
-    if (!dish) throw new DishNotFoundError(id)
-    return toDish(dish)
+    return toDish(this.getStoredDish(id))
   }
 
   async createDish(newDish: NewDish, photo: Buffer | null): Promise<Dish> {
@@ -40,6 +38,37 @@ export class DishService {
     }
 
     return this.getDish(id)
+  }
+
+  async updateDish(id: string, changedDish: NewDish, newPhoto: Buffer | null): Promise<Dish> {
+    const { photoFileName: oldPhotoFileName } = this.getStoredDish(id)
+    const newPhotoFileName = newPhoto ? await this.photoService.savePhoto(newPhoto) : null
+
+    try {
+      this.dishRepository.update({
+        ...changedDish,
+        id,
+        photoFileName: newPhotoFileName ?? oldPhotoFileName,
+      })
+    } catch (error) {
+      if (newPhotoFileName) await this.photoService.removePhoto(newPhotoFileName)
+      throw error
+    }
+
+    if (newPhotoFileName && oldPhotoFileName) await this.photoService.removePhoto(oldPhotoFileName)
+    return this.getDish(id)
+  }
+
+  async deleteDish(id: string): Promise<void> {
+    const { photoFileName } = this.getStoredDish(id)
+    this.dishRepository.delete(id)
+    if (photoFileName) await this.photoService.removePhoto(photoFileName)
+  }
+
+  private getStoredDish(id: string): StoredDish {
+    const dish = this.dishRepository.findById(id)
+    if (!dish) throw new DishNotFoundError(id)
+    return dish
   }
 }
 

@@ -11,7 +11,12 @@ const photoStorage = env.r2
   ? new R2PhotoStorage(env.r2)
   : new LocalPhotoStorage(join(env.DATA_DIR, PHOTOS_DIRECTORY_NAME))
 
-const app = createApp({ dataDirectory: env.DATA_DIR, webDirectory: env.WEB_DIR, photoStorage })
+const app = createApp({
+  dataDirectory: env.DATA_DIR,
+  webDirectory: env.WEB_DIR,
+  adminToken: env.ADMIN_TOKEN ?? null,
+  photoStorage,
+})
 
 app.listen(env.API_PORT, (error?: Error): void => {
   if (error) throw error

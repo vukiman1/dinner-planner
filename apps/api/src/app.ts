@@ -4,6 +4,7 @@ import express from 'express'
 import type { Express } from 'express'
 import { openDatabase } from './database/connection'
 import { handleError } from './middleware/error-handler'
+import { requireAdminToken } from './middleware/require-admin-token'
 import { rejectUnknownApiRoute } from './middleware/unknown-api-route'
 import { DishRepository } from './repositories/dish.repository'
 import { PlannedMealRepository } from './repositories/planned-meal.repository'
@@ -23,9 +24,15 @@ interface AppOptions {
   readonly dataDirectory: string
   readonly photoStorage: PhotoStorage
   readonly webDirectory?: string
+  readonly adminToken: string | null
 }
 
-export function createApp({ dataDirectory, photoStorage, webDirectory }: AppOptions): Express {
+export function createApp({
+  dataDirectory,
+  photoStorage,
+  webDirectory,
+  adminToken,
+}: AppOptions): Express {
   const database = openDatabase(join(dataDirectory, DATABASE_FILE_NAME))
   const photoService = new PhotoService(photoStorage)
   const dishService = new DishService(new DishRepository(database), photoService)
@@ -35,7 +42,7 @@ export function createApp({ dataDirectory, photoStorage, webDirectory }: AppOpti
 
   app.use(express.json())
   app.use(API_PATHS.health, healthRouter)
-  app.use(API_PATHS.dishes, createDishRouter(dishService))
+  app.use(API_PATHS.dishes, createDishRouter(dishService, requireAdminToken(adminToken)))
   app.use(API_PATHS.plannedMeals, createPlannedMealRouter(plannedMealService))
   app.use(API_PATHS.photos, createPhotoRouter(photoService))
   app.use(API_PATHS.root, rejectUnknownApiRoute)

@@ -11,6 +11,7 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?}
       R2_ENDPOINT: ${R2_ENDPOINT:?}
       R2_BUCKET: ${R2_BUCKET:?}
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:?}

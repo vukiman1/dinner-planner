@@ -3,12 +3,14 @@ import { z } from 'zod'
 import type { R2Settings } from '../storage/r2-photo-storage'
 
 const DEFAULT_API_PORT = 3001
+const MIN_ADMIN_TOKEN_LENGTH = 32
 const DEFAULT_DATA_DIRECTORY = fileURLToPath(new URL('../../data', import.meta.url))
 
 const serverSchema = z.object({
   API_PORT: z.coerce.number().int().min(1).max(65535).default(DEFAULT_API_PORT),
   DATA_DIR: z.string().min(1).default(DEFAULT_DATA_DIRECTORY),
   WEB_DIR: z.string().min(1).optional(),
+  ADMIN_TOKEN: z.string().min(MIN_ADMIN_TOKEN_LENGTH).optional(),
 })
 
 const r2Schema = z.object({

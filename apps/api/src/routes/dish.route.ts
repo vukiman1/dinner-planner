@@ -2,7 +2,7 @@ import { newDishSchema } from '@dinner-planner/shared/dish'
 import type { Dish } from '@dinner-planner/shared/dish'
 import { HttpStatus } from '@dinner-planner/shared/http-status'
 import { Router } from 'express'
-import type { Request, Response } from 'express'
+import type { Request, RequestHandler, Response } from 'express'
 import multer, { memoryStorage } from 'multer'
 import { z } from 'zod'
 import type { DishService } from '../services/dish.service'
@@ -13,11 +13,12 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 
 const newDishFormSchema = z.object({ dish: jsonField(newDishSchema) })
 
-interface DishParams {
-  dishId: string
-}
+type DishParams = Record<'dishId', string>
 
-export function createDishRouter(dishService: DishService): Router {
+export function createDishRouter(
+  dishService: DishService,
+  requireAdmin: RequestHandler<DishParams>,
+): Router {
   const router = Router()
   const uploadPhoto = multer({
     storage: memoryStorage(),
@@ -36,6 +37,27 @@ export function createDishRouter(dishService: DishService): Router {
   router.get('/:dishId', (request: Request<DishParams>, response: Response<Dish>): void => {
     response.json(dishService.getDish(request.params.dishId))
   })
+
+  router.put(
+    '/:dishId',
+    requireAdmin,
+    uploadPhoto,
+    async (request: Request<DishParams>, response: Response<Dish>): Promise<void> => {
+      const { dish } = parseRequest(newDishFormSchema, request.body)
+      response.json(
+        await dishService.updateDish(request.params.dishId, dish, request.file?.buffer ?? null),
+      )
+    },
+  )
+
+  router.delete(
+    '/:dishId',
+    requireAdmin,
+    async (request: Request<DishParams>, response: Response): Promise<void> => {
+      await dishService.deleteDish(request.params.dishId)
+      response.sendStatus(HttpStatus.NoContent)
+    },
+  )
 
   return router
 }

@@ -21,9 +21,9 @@ export function toDishColumns(dish: StoredDish): Omit<typeof dishes.$inferInsert
     kind: dish.kind,
     photoFileName: dish.photoFileName,
     cookingMinutes: dish.cookingMinutes,
-    calories: dish.nutritionPerServing?.calories,
-    proteinGrams: dish.nutritionPerServing?.proteinGrams,
-    fiberGrams: dish.nutritionPerServing?.fiberGrams,
+    calories: dish.nutritionPerServing?.calories ?? null,
+    proteinGrams: dish.nutritionPerServing?.proteinGrams ?? null,
+    fiberGrams: dish.nutritionPerServing?.fiberGrams ?? null,
     isNutritionOutdated: dish.nutritionPerServing?.isOutdated ?? false,
   }
 }

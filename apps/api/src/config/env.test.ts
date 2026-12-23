@@ -24,3 +24,7 @@ it('reads the R2 settings when all of its variables are set', () => {
 it.each(Object.keys(R2_VARIABLES))('refuses to start when only %s is missing', (name) => {
   expect(() => readEnv({ ...R2_VARIABLES, [name]: undefined })).toThrow(name)
 })
+
+it('refuses to start with an admin token that is easy to guess', () => {
+  expect(() => readEnv({ ADMIN_TOKEN: 'short' })).toThrow('ADMIN_TOKEN')
+})

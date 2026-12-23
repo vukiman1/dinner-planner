@@ -9,12 +9,14 @@ interface TestAppOptions {
   readonly dataDirectory?: string
   readonly photoStorage?: PhotoStorage
   readonly webDirectory?: string
+  readonly adminToken?: string | null
 }
 
 export function createTestApp({
   dataDirectory = createTemporaryDirectory(),
   photoStorage = new LocalPhotoStorage(join(dataDirectory, 'photos')),
   webDirectory,
+  adminToken = null,
 }: TestAppOptions = {}): Express {
-  return createApp({ dataDirectory, photoStorage, webDirectory })
+  return createApp({ dataDirectory, photoStorage, webDirectory, adminToken })
 }

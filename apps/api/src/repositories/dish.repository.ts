@@ -37,6 +37,19 @@ export class DishRepository {
       insertDishDetails(transaction, dish)
     })
   }
+
+  update(dish: StoredDish): void {
+    this.database.transaction((transaction) => {
+      transaction.update(dishes).set(toDishColumns(dish)).where(eq(dishes.id, dish.id)).run()
+      transaction.delete(dishIngredients).where(eq(dishIngredients.dishId, dish.id)).run()
+      transaction.delete(dishSteps).where(eq(dishSteps.dishId, dish.id)).run()
+      insertDishDetails(transaction, dish)
+    })
+  }
+
+  delete(id: string): void {
+    this.database.delete(dishes).where(eq(dishes.id, id)).run()
+  }
 }
 
 function insertDishDetails(transaction: Transaction, dish: StoredDish): void {

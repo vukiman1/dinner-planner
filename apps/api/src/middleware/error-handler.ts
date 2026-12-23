@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { DishNotFoundError } from '../services/dish.service'
 import { PhotoNotFoundError, UnsupportedPhotoError } from '../services/photo.service'
 import { RequestValidationError } from '../validation/parse-request'
+import { UnauthorizedError } from './require-admin-token'
 
 const clientHttpErrorSchema = z.object({
   status: z.number().int().min(HttpStatus.BadRequest).lt(HttpStatus.InternalServerError),
@@ -30,6 +31,7 @@ export function handleError(
 
 function resolveStatus(error: unknown): number {
   if (error instanceof RequestValidationError) return HttpStatus.BadRequest
+  if (error instanceof UnauthorizedError) return HttpStatus.Unauthorized
   if (error instanceof DishNotFoundError) return HttpStatus.NotFound
   if (error instanceof PhotoNotFoundError) return HttpStatus.NotFound
   if (error instanceof UnsupportedPhotoError) return HttpStatus.UnsupportedMediaType
