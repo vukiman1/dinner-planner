@@ -9,7 +9,6 @@ import { PAGE_TITLES } from '@/config/page-titles'
 import { useDishSwap } from '@/hooks/useDishSwap'
 import { findDishesByIds } from '@/lib/find-dishes-by-ids'
 import { formatLongDate } from '@/lib/format-date'
-import { mergeIngredients } from '@/lib/merge-ingredients'
 import { sumCalories } from '@/lib/sum-calories'
 
 interface MealViewProps {
@@ -30,7 +29,7 @@ export function MealView({
   const dishes = findDishesByIds(allDishes, dishIds)
   const { sheet, startSwap, finishSwap } = useDishSwap(dishes, allDishes, onChangeDishes)
   const calories = sumCalories(dishes)
-  const ingredients = mergeIngredients(dishes.flatMap((dish) => dish.ingredients))
+  const ingredients = dishes.flatMap((dish) => dish.ingredients)
 
   const longDate = formatLongDate(date)
   const eyebrow = calories === null ? longDate : `${longDate} · ~${calories} kcal`

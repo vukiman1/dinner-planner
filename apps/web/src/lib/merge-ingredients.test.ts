@@ -8,20 +8,31 @@ it('adds up the same ingredient measured in the same unit', () => {
     { name: 'tỏi', quantity: 2, unit: 'tép' },
   ])
   expect(result).toEqual([
-    { name: 'Tỏi', quantity: 5, unit: 'tép' },
-    { name: 'Gừng', quantity: 1, unit: 'củ' },
+    { name: 'Tỏi', amounts: [{ quantity: 5, unit: 'tép' }] },
+    { name: 'Gừng', amounts: [{ quantity: 1, unit: 'củ' }] },
   ])
 })
 
-it('keeps the same ingredient apart when the units differ', () => {
-  const ingredients = [
-    { name: 'Gừng', quantity: 1, unit: 'củ' },
-    { name: 'Gừng', quantity: 2, unit: 'lát' },
-  ]
-  expect(mergeIngredients(ingredients)).toEqual(ingredients)
+it('lists an ingredient once with every amount when the units differ', () => {
+  const result = mergeIngredients([
+    { name: 'Nước mắm', quantity: 1, unit: 'thìa canh' },
+    { name: 'Nước mắm', quantity: 1, unit: 'thìa cà phê' },
+    { name: 'Nước mắm', quantity: 2, unit: 'thìa canh' },
+  ])
+  expect(result).toEqual([
+    {
+      name: 'Nước mắm',
+      amounts: [
+        { quantity: 3, unit: 'thìa canh' },
+        { quantity: 1, unit: 'thìa cà phê' },
+      ],
+    },
+  ])
 })
 
 it('lists an ingredient without a quantity once', () => {
   const oil = { name: 'Dầu ăn', quantity: null, unit: null }
-  expect(mergeIngredients([oil, oil])).toEqual([oil])
+  expect(mergeIngredients([oil, oil])).toEqual([
+    { name: 'Dầu ăn', amounts: [{ quantity: null, unit: null }] },
+  ])
 })

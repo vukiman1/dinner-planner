@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 import { IngredientList } from '@/components/dish/IngredientList'
 import { Section } from '@/components/ui/Section'
 import { INGREDIENT_SECTION_TITLES } from '@/config/ingredient-section-titles'
+import { mergeIngredients } from '@/lib/merge-ingredients'
 import { isSeasoning } from '@/lib/pantry'
 
 interface IngredientSectionsProps {
@@ -10,8 +11,9 @@ interface IngredientSectionsProps {
 }
 
 export function IngredientSections({ ingredients }: IngredientSectionsProps): ReactElement {
-  const toBuy = ingredients.filter(({ name }) => !isSeasoning(name))
-  const atHome = ingredients.filter(({ name }) => isSeasoning(name))
+  const mergedIngredients = mergeIngredients(ingredients)
+  const toBuy = mergedIngredients.filter(({ name }) => !isSeasoning(name))
+  const atHome = mergedIngredients.filter(({ name }) => isSeasoning(name))
 
   return (
     <div className="flex flex-col gap-3">
