@@ -2,7 +2,7 @@ import { BookOpenIcon, MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/rea
 import { useState } from 'react'
 import type { ReactElement } from 'react'
 import { useLoaderData } from 'react-router-dom'
-import type { fetchDishes } from '@/api/dish.api'
+import type { getRecentDishes } from '@/api/dish.api'
 import { DishCard } from '@/components/dish/DishCard'
 import { DishFilterBar } from '@/components/dish/DishFilterBar'
 import { Page } from '@/components/layout/Page'
@@ -15,7 +15,7 @@ import { EMPTY_DISH_FILTER, filterDishes } from '@/lib/filter-dishes'
 import type { DishFilter } from '@/lib/filter-dishes'
 
 export function LibraryPage(): ReactElement {
-  const dishes = useLoaderData<typeof fetchDishes>()
+  const dishes = useLoaderData<typeof getRecentDishes>()
   const [filter, setFilter] = useState<DishFilter>(EMPTY_DISH_FILTER)
   const matchingDishes = filterDishes(dishes, filter)
 
@@ -49,7 +49,7 @@ export function LibraryPage(): ReactElement {
           description="Thử chọn loại khác hoặc tìm tên khác."
         />
       ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-3">
+        <ul className="reveal-list mt-3 grid grid-cols-2 gap-3">
           {matchingDishes.map((dish) => (
             <li key={dish.id}>
               <DishCard dish={dish} />

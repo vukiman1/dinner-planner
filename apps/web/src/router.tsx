@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
-import { fetchDishes } from '@/api/dish.api'
+import { getRecentDishes } from '@/api/dish.api'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { InitialPageSkeleton } from '@/components/skeleton/InitialPageSkeleton'
 import { ROUTE_PATHS } from '@/config/route-paths'
@@ -44,7 +44,7 @@ export const router = createBrowserRouter([
       {
         path: ROUTE_PATHS.ingredients,
         element: <IngredientsPage />,
-        loader: fetchDishes,
+        loader: getRecentDishes,
         shouldRevalidate: shouldRevalidateDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
@@ -66,14 +66,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTE_PATHS.library,
         element: <LibraryPage />,
-        loader: fetchDishes,
+        loader: getRecentDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
       },
       {
         path: ROUTE_PATHS.newDish,
         element: <NewDishPage />,
-        loader: fetchDishes,
+        loader: getRecentDishes,
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <InitialPageSkeleton />,
       },

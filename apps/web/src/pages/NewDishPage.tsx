@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { generatePath, useLoaderData, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { createDish } from '@/api/dish.api'
-import type { fetchDishes } from '@/api/dish.api'
+import type { getRecentDishes } from '@/api/dish.api'
 import { DishForm } from '@/components/dish-form/DishForm'
 import { Page } from '@/components/layout/Page'
 import { PAGE_TITLES } from '@/config/page-titles'
@@ -11,7 +11,7 @@ import { ROUTE_PATHS } from '@/config/route-paths'
 import { collectIngredientNames } from '@/lib/collect-ingredient-names'
 
 export function NewDishPage(): ReactElement {
-  const dishes = useLoaderData<typeof fetchDishes>()
+  const dishes = useLoaderData<typeof getRecentDishes>()
   const navigate = useNavigate()
 
   async function saveDish(newDish: NewDish, photo: Blob | null): Promise<void> {
