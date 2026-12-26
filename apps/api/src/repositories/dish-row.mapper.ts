@@ -1,7 +1,7 @@
 import type { Dish, NutritionPerServing } from '@dinner-planner/shared/dish'
 import type { dishes, dishIngredients, dishSteps, ingredients } from '../database/schema'
 
-export interface StoredDish extends Omit<Dish, 'photoUrl'> {
+export interface StoredDish extends Omit<Dish, 'photoUrl' | 'thumbnailUrl'> {
   readonly photoFileName: string | null
 }
 

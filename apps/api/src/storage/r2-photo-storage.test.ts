@@ -52,7 +52,7 @@ it('reads back a photo it wrote under the photos prefix', async () => {
   const objects = new Map<string, Buffer>()
   const storage = await startR2Storage(createInMemoryBucket(objects))
 
-  await storage.write('a.jpg', PHOTO)
+  await storage.write('a.jpg', PHOTO, 'image/jpeg')
 
   expect([...objects.keys()]).toEqual(['/dinner-planner/photos/a.jpg'])
   expect(await storage.read('a.jpg')).toEqual(PHOTO)
@@ -60,7 +60,7 @@ it('reads back a photo it wrote under the photos prefix', async () => {
 
 it('finds no photo after removing it', async () => {
   const storage = await startR2Storage(createInMemoryBucket(new Map()))
-  await storage.write('a.jpg', PHOTO)
+  await storage.write('a.jpg', PHOTO, 'image/jpeg')
 
   await storage.remove('a.jpg')
 

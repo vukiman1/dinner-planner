@@ -35,10 +35,10 @@ export class R2PhotoStorage implements PhotoStorage {
     this.bucketUrl = `${endpoint.replace(/\/+$/, '')}/${bucket}`
   }
 
-  async write(fileName: string, photo: Buffer): Promise<void> {
+  async write(fileName: string, photo: Buffer, contentType: string): Promise<void> {
     await this.request('PUT', fileName, {
       body: new Uint8Array(photo),
-      headers: { 'Content-Type': 'image/jpeg' },
+      headers: { 'Content-Type': contentType },
     })
   }
 

@@ -13,9 +13,10 @@ enum PhotoStatus {
 
 interface DishPhotoProps {
   readonly dish: Dish
+  readonly isFullSize?: boolean
 }
 
-export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
+export function DishPhoto({ dish, isFullSize = false }: DishPhotoProps): ReactElement {
   const [status, setStatus] = useState(PhotoStatus.Loading)
   const isLoading = status === PhotoStatus.Loading
 
@@ -23,7 +24,10 @@ export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
     if (image?.complete && image.naturalWidth > 0) setStatus(PhotoStatus.Loaded)
   }
 
-  if (!dish.photoUrl || status === PhotoStatus.Failed) {
+  if (isFullSize && status === PhotoStatus.Failed) return <DishPhoto dish={dish} />
+
+  const photoUrl = isFullSize ? dish.photoUrl : dish.thumbnailUrl
+  if (!photoUrl || status === PhotoStatus.Failed) {
     return (
       <span className="flex size-full items-center justify-center bg-brand-soft text-brand">
         <CookingPotIcon aria-hidden size={ICON_SIZES.large} />
@@ -32,10 +36,13 @@ export function DishPhoto({ dish }: DishPhotoProps): ReactElement {
   }
 
   return (
-    <span className={clsx('block size-full', isLoading && 'bg-ink/8')}>
+    <span
+      style={isFullSize ? { backgroundImage: `url("${dish.thumbnailUrl}")` } : undefined}
+      className={clsx('block size-full bg-cover bg-center', isLoading && 'bg-ink/8')}
+    >
       <img
         ref={showCachedPhoto}
-        src={dish.photoUrl}
+        src={photoUrl}
         alt={dish.name}
         loading="lazy"
         decoding="async"
