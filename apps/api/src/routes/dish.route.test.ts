@@ -3,9 +3,11 @@ import { join } from 'node:path'
 import { dishSchema, DishKind } from '@dinner-planner/shared/dish'
 import type { NewDish } from '@dinner-planner/shared/dish'
 import type { Express } from 'express'
+import sharp from 'sharp'
 import request from 'supertest'
 import type { Test } from 'supertest'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import { LocalPhotoStorage } from '../storage/local-photo-storage'
 import { createTestApp } from '../test-support/create-test-app'
 import { createTemporaryDirectory } from '../test-support/temporary-directory'
 
@@ -28,6 +30,12 @@ function postDish(app: Express, dish: unknown): Test {
   return request(app).post('/api/dishes').field('dish', JSON.stringify(dish))
 }
 
+function createLargePhoto(): Promise<Buffer> {
+  return sharp({ create: { width: 1280, height: 960, channels: 3, background: 'orange' } })
+    .jpeg()
+    .toBuffer()
+}
+
 it('returns a created dish with its ingredients and steps in order', async () => {
   const app = createTestApp()
 
@@ -39,6 +47,7 @@ it('returns a created dish with its ingredients and steps in order', async () =>
     ...GINGER_CHICKEN,
     id: created.body.id,
     photoUrl: null,
+    thumbnailUrl: null,
   })
 })
 
@@ -60,6 +69,45 @@ it('serves the photo uploaded with a dish', async () => {
   expect(photo.status).toBe(200)
   expect(photo.headers['content-type']).toBe('image/jpeg')
   expect(photo.body).toEqual(JPEG_PHOTO)
+})
+
+it('stores a small version of the photo and removes it with the dish', async () => {
+  const dataDirectory = createTemporaryDirectory()
+  const photosDirectory = join(dataDirectory, 'photos')
+  const app = createTestApp({ dataDirectory })
+
+  const created = await postDish(app, GINGER_CHICKEN).attach(
+    'photo',
+    await createLargePhoto(),
+    'chicken.jpg',
+  )
+  const thumbnail = await request(app).get(created.body.thumbnailUrl)
+  const storedThumbnail = await request(app).get(created.body.thumbnailUrl)
+
+  expect(thumbnail.status).toBe(200)
+  expect(thumbnail.headers['content-type']).toBe('image/webp')
+  expect(await sharp(thumbnail.body).metadata()).toMatchObject({ width: 480, height: 360 })
+  expect(storedThumbnail.body).toEqual(thumbnail.body)
+  expect(readdirSync(photosDirectory)).toHaveLength(2)
+
+  await request(app).delete(`/api/dishes/${created.body.id}`).expect(204)
+  expect(readdirSync(photosDirectory)).toEqual([])
+})
+
+it('serves a thumbnail that could not be stored', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  const photoStorage = new LocalPhotoStorage(createTemporaryDirectory())
+  const app = createTestApp({ photoStorage })
+  const created = await postDish(app, GINGER_CHICKEN).attach(
+    'photo',
+    await createLargePhoto(),
+    'chicken.jpg',
+  )
+  vi.spyOn(photoStorage, 'write').mockRejectedValue(new Error('storage is down'))
+
+  const thumbnail = await request(app).get(created.body.thumbnailUrl)
+
+  expect(thumbnail.status).toBe(200)
 })
 
 it('rejects a photo that is not a JPEG and saves nothing', async () => {
@@ -118,7 +166,11 @@ it('reports a missing dish', async () => {
   expect(response.status).toBe(404)
 })
 
-it.each([UNKNOWN_DISH_ID + '.jpg', '..%2Fdinner-planner.db'])(
+it.each([
+  UNKNOWN_DISH_ID + '.jpg',
+  UNKNOWN_DISH_ID + '.jpg/thumbnail',
+  '..%2Fdinner-planner.db',
+])(
   'reports a missing photo for %s',
   async (fileName) => {
     const response = await request(createTestApp()).get(`/api/photos/${fileName}`)

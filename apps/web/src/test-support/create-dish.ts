@@ -7,6 +7,7 @@ export function createDish(changes: Partial<Dish>): Dish {
     name: 'Món',
     kind: DishKind.Main,
     photoUrl: null,
+    thumbnailUrl: null,
     cookingMinutes: 40,
     ingredients: [],
     steps: [],

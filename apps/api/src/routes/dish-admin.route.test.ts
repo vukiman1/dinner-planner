@@ -45,7 +45,7 @@ async function createSoup(app: Express): Promise<Dish> {
 
 it('replaces the content of a dish and keeps its photo', async () => {
   const app = createTestApp({ adminToken: ADMIN_TOKEN })
-  const { id, photoUrl } = await createSoup(app)
+  const { id, photoUrl, thumbnailUrl } = await createSoup(app)
 
   const updated = await request(app)
     .put(`/api/dishes/${id}`)
@@ -54,7 +54,7 @@ it('replaces the content of a dish and keeps its photo', async () => {
   const fetched = await request(app).get(`/api/dishes/${id}`)
 
   expect(updated.status).toBe(200)
-  expect(fetched.body).toEqual({ ...PORK_SQUASH_SOUP, id, photoUrl })
+  expect(fetched.body).toEqual({ ...PORK_SQUASH_SOUP, id, photoUrl, thumbnailUrl })
 })
 
 it('replaces the photo of a dish and removes the old one', async () => {

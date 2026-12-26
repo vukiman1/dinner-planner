@@ -24,13 +24,14 @@ export const dishSchema = z.object({
   name: z.string().trim().min(1),
   kind: z.enum(DishKind),
   photoUrl: z.string().min(1).nullable(),
+  thumbnailUrl: z.string().min(1).nullable(),
   cookingMinutes: z.number().int().positive(),
   ingredients: z.array(dishIngredientSchema),
   steps: z.array(z.string().trim().min(1)),
   nutritionPerServing: nutritionPerServingSchema.nullable(),
 })
 
-export const newDishSchema = dishSchema.omit({ id: true, photoUrl: true })
+export const newDishSchema = dishSchema.omit({ id: true, photoUrl: true, thumbnailUrl: true })
 
 export type DishIngredient = z.infer<typeof dishIngredientSchema>
 export type NutritionPerServing = z.infer<typeof nutritionPerServingSchema>

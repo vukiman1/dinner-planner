@@ -73,5 +73,6 @@ export class DishService {
 }
 
 function toDish({ photoFileName, ...dish }: StoredDish): Dish {
-  return { ...dish, photoUrl: photoFileName && `${API_PATHS.photos}/${photoFileName}` }
+  const photoUrl = photoFileName && `${API_PATHS.photos}/${photoFileName}`
+  return { ...dish, photoUrl, thumbnailUrl: photoUrl && `${photoUrl}/thumbnail` }
 }

@@ -13,7 +13,7 @@ export function DishPage(): ReactElement {
 
   return (
     <PhotoPage
-      photo={<DishPhoto dish={dish} />}
+      photo={<DishPhoto isFullSize dish={dish} />}
       backFallbackPath={ROUTE_PATHS.library}
       action={<DeleteDishButton dish={dish} />}
     >
