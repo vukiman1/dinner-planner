@@ -3,13 +3,13 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { BottomNavbar } from '@/components/layout/BottomNavbar'
 import { PageSkeleton } from '@/components/skeleton/PageSkeleton'
 import { useNavigationDirection } from '@/hooks/useNavigationDirection'
-import { useSlowNavigationPathname } from '@/hooks/useSlowNavigationPathname'
+import { useNextPathname } from '@/hooks/useNextPathname'
 import { findActiveTabIndex, NO_ACTIVE_TAB } from '@/lib/find-active-tab-index'
 
 export function RootLayout(): ReactElement {
   const location = useLocation()
-  const slowPathname = useSlowNavigationPathname()
-  const pathname = slowPathname ?? location.pathname
+  const nextPathname = useNextPathname()
+  const pathname = nextPathname ?? location.pathname
 
   const direction = useNavigationDirection(pathname)
   const activeTabIndex = findActiveTabIndex(pathname)
@@ -21,7 +21,7 @@ export function RootLayout(): ReactElement {
     >
       {/* Shared by the skeleton and its page, so the slide goes on when the content arrives. */}
       <div key={pathname} className="page-slide-in flex flex-1 flex-col">
-        {slowPathname ? <PageSkeleton pathname={slowPathname} /> : <Outlet />}
+        {nextPathname ? <PageSkeleton pathname={nextPathname} /> : <Outlet />}
       </div>
       {activeTabIndex !== NO_ACTIVE_TAB && <BottomNavbar activeTabIndex={activeTabIndex} />}
       <ScrollRestoration />
